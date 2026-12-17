@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 env:
-  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx2g -Dorg.gradle.daemon=false -Dorg.gradle.parallel=false --max-workers=2"
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx2g -Dorg.gradle.daemon=false -Dorg.gradle.parallel=false"
 
 jobs:
   build-and-test:
@@ -33,12 +33,12 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build with Gradle
-        run: ./gradlew :app:assembleDebug --no-daemon --max-workers=2 --no-parallel
+        run: ./gradlew :app:assembleDebug --no-daemon --no-parallel
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
 
       - name: Run unit tests
-        run: ./gradlew :app:testDebugUnitTest --no-daemon --max-workers=2 --no-parallel
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --no-parallel
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
@@ -85,7 +85,7 @@ jobs:
           adb shell input keyevent 82
 
       - name: Run instrumented tests
-        run: ./gradlew :app:connectedDebugAndroidTest --no-daemon --max-workers=2 --no-parallel
+        run: ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-parallel
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
 
