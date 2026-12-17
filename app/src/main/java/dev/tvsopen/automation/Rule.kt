@@ -49,7 +49,7 @@ enum class RideEventType { START, END, PAUSE, RESUME }
 
 @Serializable
 sealed class Condition {
-    @Serializable data class Always() : Condition()
+    @Serializable data class Always(val dummy: Boolean = false) : Condition()
     @Serializable data class And(val conditions: List<Condition>) : Condition()
     @Serializable data class Or(val conditions: List<Condition>) : Condition()
     @Serializable data class Not(val condition: Condition) : Condition()

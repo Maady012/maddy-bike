@@ -246,7 +246,7 @@ class RangePredictor {
 
         val sumX = x.sum()
         val sumY = y.sum()
-        val sumXY = x.indices.sum { x[it] * y[it] }
+        val sumXY = x.indices.sumOf { x[it] * y[it] }
         val sumX2 = x.map { it * it }.sum()
 
         val slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX) // V per sample

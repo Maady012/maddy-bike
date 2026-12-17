@@ -273,9 +273,9 @@ class RideSegmenter {
         }
 
         val duration = timestamps[end] - timestamps[start]
-        val avgSpeed = speeds.subList(start, end + 1).average()
-        val avgRpm = rpms.subList(start, end + 1).average()
-        val avgAccel = accelerations.sliceArray(start..end).average()
+        val avgSpeed = speeds.subList(start, end + 1).average().toFloat()
+        val avgRpm = rpms.subList(start, end + 1).average().toFloat()
+        val avgAccel = accelerations.sliceArray(start..end).average().toFloat()
         val distance = avgSpeed * (duration / 3_600_000.0) // rough estimate
 
         return TripSegment(
@@ -284,8 +284,8 @@ class RideSegmenter {
             endTime = timestamps[end],
             durationMs = duration,
             distanceKm = distance.toFloat(),
-            avgSpeedKmh = avgSpeed,
-            avgRpm = avgRpm,
+            avgSpeedKmh = avgSpeed.toFloat(),
+            avgRpm = avgRpm.toFloat(),
             avgAcceleration = avgAccel.toFloat(),
         )
     }

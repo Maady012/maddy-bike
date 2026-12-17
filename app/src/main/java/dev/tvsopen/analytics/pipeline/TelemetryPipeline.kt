@@ -1,6 +1,9 @@
 package dev.tvsopen.analytics.pipeline
 
+import dev.tvsopen.analytics.algorithms.Anomaly
 import dev.tvsopen.analytics.algorithms.AnomalyDetector
+import dev.tvsopen.analytics.algorithms.AnomalyType
+import dev.tvsopen.analytics.algorithms.AnomalySeverity
 import dev.tvsopen.analytics.algorithms.FuelEconomyModel
 import dev.tvsopen.analytics.algorithms.PerformanceScorer
 import dev.tvsopen.analytics.algorithms.RangePredictor
@@ -12,6 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.cancel
 
 /**
  * Telemetry Processing Pipeline.
@@ -218,12 +222,12 @@ class TelemetryPipeline private constructor(
         return if (avgEconomy > 0) lastOdometer / avgEconomy else 0f
     }
 
-    private suspend fun emitAnomalies(anomalies: List<AnomalyDetector.Anomaly>) {
+    private suspend fun emitAnomalies(anomalies: List<Anomaly>) {
         // Send to rule engine, notifications, etc.
         // Implementation depends on automation module
     }
 
     fun shutdown() {
-        scope.coroutineContext.cancelChildren()
+        scope.coroutineContext.cancel()
     }
 }

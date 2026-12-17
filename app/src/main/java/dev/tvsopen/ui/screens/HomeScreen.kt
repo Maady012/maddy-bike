@@ -29,10 +29,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawArc
 import androidx.compose.ui.graphics.drawscope.drawText
 import androidx.compose.ui.graphics.Stroke
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -273,7 +276,7 @@ fun EcoGauge(score: Int, size: androidx.compose.ui.unit.Dp) {
             useCenter = false,
             topLeft = androidx.compose.ui.geometry.Offset(center.x - radius, center.y - radius),
             size = androidx.compose.ui.geometry.Size(radius * 2, radius * 2),
-            style = Stroke(width = strokeWidth, cap = Stroke.Cap.Round),
+            style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
         )
 
         // Score arc with gradient
@@ -289,7 +292,7 @@ fun EcoGauge(score: Int, size: androidx.compose.ui.unit.Dp) {
             useCenter = false,
             topLeft = androidx.compose.ui.geometry.Offset(center.x - radius, center.y - radius),
             size = androidx.compose.ui.geometry.Size(radius * 2, radius * 2),
-            style = Stroke(width = strokeWidth, cap = Stroke.Cap.Round),
+            style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
         )
 
         // Labels

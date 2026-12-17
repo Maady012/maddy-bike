@@ -95,9 +95,9 @@ class FuelEconomyModel {
             // Classify current window
             val windowStart = max(0, i - 20)
             val windowSpeeds = speedSamples.subList(windowStart, i + 1)
-            val meanSpeed = windowSpeeds.average()
-            val variance = windowSpeeds.map { (it - meanSpeed) * (it - meanSpeed) }.average()
-            val avgAccel = windowSpeeds.windowed(2).map { (it[1] - it[0]) / dt * 3.6f }.average()
+            val meanSpeed = windowSpeeds.average().toFloat()
+            val variance = windowSpeeds.map { (it - meanSpeed) * (it - meanSpeed) }.average().toFloat()
+            val avgAccel = windowSpeeds.windowed(2).map { (it[1] - it[0]) / dt * 3.6f }.average().toFloat()
 
             val newType = when {
                 meanSpeed < 5 && variance < SPEED_VARIANCE_THRESHOLD_HIGHWAY -> SegmentType.IDLE
@@ -183,10 +183,10 @@ class FuelEconomyModel {
         segments: List<RideSegment>,
         fuelConsumedL: Float
     ): EconomyBreakdown {
-        val cityDistance = segments.filter { it.type == SegmentType.CITY }.sumOf { it.distanceKm }
-        val highwayDistance = segments.filter { it.type == SegmentType.HIGHWAY }.sumOf { it.distanceKm }
-        val idleDistance = segments.filter { it.type == SegmentType.IDLE }.sumOf { it.distanceKm }
-        val mixedDistance = segments.filter { it.type == SegmentType.MIXED }.sumOf { it.distanceKm }
+        val cityDistance = segments.filter { it.type == SegmentType.CITY }.sumOf { it.distanceKm.toDouble() }.toFloat()
+        val highwayDistance = segments.filter { it.type == SegmentType.HIGHWAY }.sumOf { it.distanceKm.toDouble() }.toFloat()
+        val idleDistance = segments.filter { it.type == SegmentType.IDLE }.sumOf { it.distanceKm.toDouble() }.toFloat()
+        val mixedDistance = segments.filter { it.type == SegmentType.MIXED }.sumOf { it.distanceKm.toDouble() }.toFloat()
         val totalDistance = cityDistance + highwayDistance + idleDistance + mixedDistance
 
         // Estimate fuel split by segment (simplified: proportional to distance * intensity factor)

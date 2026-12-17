@@ -36,6 +36,8 @@ class AuthRepository private constructor(private val context: Context) {
     }
 
     companion object {
+        private const val RC_SIGN_IN = 9001
+
         @Volatile private var INSTANCE: AuthRepository? = null
         fun getInstance(context: Context): AuthRepository =
             INSTANCE ?: synchronized(this) {
@@ -72,8 +74,4 @@ class AuthRepository private constructor(private val context: Context) {
 
     /** Checks if user is currently signed in. */
     fun isUserSignedIn(): Boolean = auth.currentUser != null
-
-    companion object {
-        private const val RC_SIGN_IN = 9001
-    }
 }

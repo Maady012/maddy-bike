@@ -1,7 +1,11 @@
 package dev.tvsopen.ui.components
 
 import androidx.compose.animation.animateFloatAsState
-import androidx.compose.animation.spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.infiniteRepeatable
+import androidx.compose.animation.tween
+import androidx.compose.animation.RepeatMode
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,8 +21,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Stroke
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.drawArc
 import androidx.compose.ui.graphics.drawscope.drawCircle
 import androidx.compose.ui.text.font.FontWeight
@@ -109,13 +117,13 @@ fun HeroTile(
                 Canvas(modifier = Modifier.size(64.dp)) {
                     val strokeWidth = 6f
                     val radius = (size.width - strokeWidth) / 2
-                    val center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height / 2f)
+                    val center = Offset(size.width / 2f, size.height / 2f)
 
                     // Background ring
                     drawCircle(
                         color = color.copy(alpha = 0.15f),
                         radius = radius,
-                        style = androidx.compose.ui.graphics.Stroke(width = strokeWidth),
+                        style = Stroke(width = strokeWidth),
                     )
 
                     // Progress ring
@@ -125,9 +133,9 @@ fun HeroTile(
                             startAngle = -90f,
                             sweepAngle = 360f * animatedProgress,
                             useCenter = false,
-                            topLeft = androidx.compose.ui.geometry.Offset(center.x - radius, center.y - radius),
-                            size = androidx.compose.ui.geometry.Size(radius * 2, radius * 2),
-                            style = androidx.compose.ui.graphics.Stroke(width = strokeWidth, cap = androidx.compose.ui.graphics.StrokeCap.Round),
+                            topLeft = Offset(center.x - radius, center.y - radius),
+                            size = Size(radius * 2, radius * 2),
+                            style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
                         )
                     }
                 }

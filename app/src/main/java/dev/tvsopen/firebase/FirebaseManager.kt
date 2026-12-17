@@ -18,6 +18,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -91,7 +92,7 @@ class FirebaseManager private constructor(private val context: Context) {
     }
 
     /** Links the current anonymous user (if any) with Google credentials. */
-    fun linkWithGoogle(account: GoogleSignInAccount): Task<FirebaseUser> {
+    fun linkWithGoogle(account: GoogleSignInAccount): com.google.android.gms.tasks.Task<com.google.firebase.auth.AuthResult> {
         val credential = GoogleAuthProvider.getCredential(account.idToken, null)
         return auth.currentUser!!.linkWithCredential(credential)
     }

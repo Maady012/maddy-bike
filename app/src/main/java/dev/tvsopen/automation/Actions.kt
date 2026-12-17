@@ -5,6 +5,9 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import dev.tvsopen.analytics.algorithms.Anomaly
+import dev.tvsopen.analytics.algorithms.AnomalyType
+import dev.tvsopen.analytics.algorithms.AnomalySeverity
 
 /**
  * Pre-built action implementations for common automation scenarios.
@@ -36,19 +39,19 @@ object Actions {
     /**
      * Creates an anomaly detected notification.
      */
-    fun anomalyDetected(anomaly: AnomalyDetector.Anomaly): Action.Notification {
+    fun anomalyDetected(anomaly: Anomaly): Action.Notification {
         val title = when (anomaly.type) {
-            AnomalyDetector.AnomalyType.MISFIRE -> "Engine Misfire Detected"
-            AnomalyDetector.AnomalyType.FUEL_LEAK -> "Possible Fuel Leak"
-            AnomalyDetector.AnomalyType.OVERHEATING -> "Engine Overheating"
-            AnomalyDetector.AnomalyType.SENSOR_FAULT -> "Sensor Fault"
-            AnomalyDetector.AnomalyType.LOW_BATTERY -> "Low Battery Voltage"
-            AnomalyDetector.AnomalyType.ABNORMAL_CONSUMPTION -> "Abnormal Fuel Consumption"
+            AnomalyType.MISFIRE -> "Engine Misfire Detected"
+            AnomalyType.FUEL_LEAK -> "Possible Fuel Leak"
+            AnomalyType.OVERHEATING -> "Engine Overheating"
+            AnomalyType.SENSOR_FAULT -> "Sensor Fault"
+            AnomalyType.LOW_BATTERY -> "Low Battery Voltage"
+            AnomalyType.ABNORMAL_CONSUMPTION -> "Abnormal Fuel Consumption"
         }
         return Action.Notification(
             title = title,
             message = anomaly.details,
-            priority = if (anomaly.severity == AnomalyDetector.AnomalySeverity.HIGH) NotificationPriority.URGENT else NotificationPriority.HIGH,
+            priority = if (anomaly.severity == AnomalySeverity.HIGH) NotificationPriority.URGENT else NotificationPriority.HIGH,
         )
     }
 

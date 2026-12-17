@@ -4,6 +4,9 @@ import android.app.NotificationManager
 import android.content.Context
 import android.location.Location
 import dev.tvsopen.analytics.algorithms.AnomalyDetector
+import dev.tvsopen.analytics.algorithms.AnomalyType
+import dev.tvsopen.analytics.algorithms.AnomalySeverity
+import dev.tvsopen.analytics.algorithms.Anomaly
 import dev.tvsopen.session.Telemetry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -62,7 +65,7 @@ class RuleEngine private constructor(
     }
 
     /** Evaluates all active rules against current telemetry. Call on every telemetry tick. */
-    fun evaluate(telemetry: Telemetry, anomalies: List<AnomalyDetector.Anomaly> = emptyList()) {
+    fun evaluate(telemetry: Telemetry, anomalies: List<Anomaly> = emptyList()) {
         val now = System.currentTimeMillis()
         val active = rules.values.filter { it.enabled }
 
@@ -119,7 +122,7 @@ class RuleEngine private constructor(
     private fun evaluateTrigger(
         trigger: Trigger,
         telemetry: Telemetry,
-        anomalies: List<AnomalyDetector.Anomaly>,
+        anomalies: List<Anomaly>,
     ): Boolean = when (trigger) {
         is Trigger.Telemetry -> evaluateTelemetryTrigger(trigger, telemetry)
         is Trigger.Anomaly -> evaluateAnomalyTrigger(trigger, anomalies)
@@ -154,7 +157,7 @@ class RuleEngine private constructor(
 
     private fun evaluateAnomalyTrigger(
         trigger: Trigger.Anomaly,
-        anomalies: List<AnomalyDetector.Anomaly>,
+        anomalies: List<Anomaly>,
     ): Boolean {
         return anomalies.any { anomaly ->
             (trigger.type == null || anomaly.type == trigger.type) &&
@@ -306,6 +309,6 @@ class RuleEngine private constructor(
     }
 
     fun shutdown() {
-        scope.coroutineContext.cancel()
+        scope.cancel()
     }
 }

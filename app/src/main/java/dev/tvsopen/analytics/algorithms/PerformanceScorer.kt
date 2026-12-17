@@ -65,7 +65,7 @@ class PerformanceScorer {
                 gearScore * WEIGHT_GEAR_USAGE +
                 warmupScore * WEIGHT_WARMUP)
 
-        return (weightedScore * 100).coerceIn(0, 100).toInt()
+        return (weightedScore * 100f).coerceIn(0f, 100f).toInt()
     }
 
     private fun computeSmoothnessScore(accelerations: List<Float>): Float {
@@ -196,7 +196,7 @@ class PerformanceScorer {
         var tireWearFactor = 1.0f
         leanAngles?.let { angles ->
             if (angles.isNotEmpty()) {
-                val avgLean = angles.average()
+                val avgLean = angles.average().toFloat()
                 tireWearFactor = 1.0f + (avgLean / 45.0f) * (LEAN_ANGLE_MULTIPLIER - 1.0f)
             }
         }
