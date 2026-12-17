@@ -91,21 +91,16 @@ kotlin {
     }
 }
 
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-    // Pass language version to KAPT as well
-    compilerOptions {
-        freeCompilerArgs.add("-language-version=1.9")
+// Configure KAPT to use language version 1.9 via the kapt extension
+kapt {
+    kotlinOptions {
+        freeCompilerArgs = listOf("-language-version=1.9")
     }
 }
 
-// Configure KAPT specifically to use language version 1.9
-tasks.named("kaptGenerateStubsDebugKotlin", org.jetbrains.kotlin.gradle.tasks.KaptGenerateStubs::class).configure {
-    kotlinOptions {
-        freeCompilerArgs.add("-language-version=1.9")
-    }
-}
-tasks.named("kaptGenerateStubsReleaseKotlin", org.jetbrains.kotlin.gradle.tasks.KaptGenerateStubs::class).configure {
-    kotlinOptions {
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    // Pass language version to KAPT as well
+    compilerOptions {
         freeCompilerArgs.add("-language-version=1.9")
     }
 }
