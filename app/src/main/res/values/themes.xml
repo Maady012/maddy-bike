@@ -1,6 +1,6 @@
 <resources>
     <!-- Base application theme -->
-    <style name="Theme.MaddyBike" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.MaddyBike" parent="Theme.Material3.DayNight">
         <item name="colorPrimary">@color/maddy_teal</item>
         <item name="colorPrimaryContainer">@color/maddy_teal_container</item>
         <item name="colorSecondary">@color/maddy_teal_secondary</item>
@@ -16,10 +16,9 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
-    </style>
-
-    <style name="Theme.MaddyBike.NoActionBar" parent="Theme.MaddyBike">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
+
+    <style name="Theme.MaddyBike.NoActionBar" parent="Theme.MaddyBike" />
 </resources>
