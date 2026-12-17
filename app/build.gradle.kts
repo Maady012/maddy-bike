@@ -101,8 +101,8 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 
 // Configure KAPT specifically to use language version 1.9
 kapt {
-    kotlinOptions {
-        freeCompilerArgs.add("-language-version=1.9")
+    arguments {
+        arg("-language-version", "1.9")
     }
 }
 
