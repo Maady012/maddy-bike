@@ -3,24 +3,24 @@
 import { createContext, useContext, useState, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-interface TabsContextType {
-  value: string
-  onValueChange: (value: string) => void
+interface TabsContextType<T extends string = string> {
+  value: T
+  onValueChange: (value: T) => void
 }
 
 const TabsContext = createContext<TabsContextType | null>(null)
 
-function useTabsContext() {
-  const context = useContext(TabsContext)
+function useTabsContext<T extends string = string>() {
+  const context = useContext(TabsContext) as TabsContextType<T> | null
   if (!context) {
     throw new Error('Tabs components must be used within Tabs')
   }
   return context
 }
 
-interface TabsProps {
-  value: string
-  onValueChange: (value: string) => void
+interface TabsProps<T extends string = string> {
+  value: T
+  onValueChange: (value: T) => void
   children: ReactNode
   className?: string
 }
@@ -51,15 +51,15 @@ export function TabsList({ children, className }: TabsListProps) {
   )
 }
 
-interface TabsTriggerProps {
-  value: string
+interface TabsTriggerProps<T extends string = string> {
+  value: T
   children: ReactNode
   className?: string
   disabled?: boolean
 }
 
-export function TabsTrigger({ value, children, className, disabled }: TabsTriggerProps) {
-  const { value: currentValue, onValueChange } = useTabsContext()
+export function TabsTrigger<T extends string = string>({ value, children, className, disabled }: TabsTriggerProps<T>) {
+  const { value: currentValue, onValueChange } = useTabsContext<T>()
   const isActive = currentValue === value
 
   return (
@@ -80,14 +80,14 @@ export function TabsTrigger({ value, children, className, disabled }: TabsTrigge
   )
 }
 
-interface TabsContentProps {
-  value: string
+interface TabsContentProps<T extends string = string> {
+  value: T
   children: ReactNode
   className?: string
 }
 
-export function TabsContent({ value, children, className }: TabsContentProps) {
-  const { value: currentValue } = useTabsContext()
+export function TabsContent<T extends string = string>({ value, children, className }: TabsContentProps<T>) {
+  const { value: currentValue } = useTabsContext<T>()
 
   if (currentValue !== value) {
     return null
