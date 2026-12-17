@@ -86,6 +86,8 @@ kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_17
         allWarningsAsErrors = true
+        // KAPT doesn't support Kotlin 2.0 language version yet, suppress warnings for KAPT
+        freeCompilerArgs += listOf("-Xopt-in=kotlin.RequiresOptIn")
     }
 }
 
@@ -122,9 +124,9 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
 
     // Room Database
-    implementation("androidx.room:room-runtime:2.6.1")
-    implementation("androidx.room:room-ktx:2.6.1")
-    kapt("androidx.room:room-compiler:2.6.1")
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    kapt(libs.androidx.room.compiler)
 
     // Firebase
     implementation(platform(libs.firebase.bom))
