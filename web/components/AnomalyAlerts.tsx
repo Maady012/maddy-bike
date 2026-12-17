@@ -1,6 +1,6 @@
 'use client'
 
-import { RideData } from '@/app/dashboard/page'
+import { RideData } from '@/lib/types'
 
 interface AnomalyAlertsProps {
   anomalyCount: number

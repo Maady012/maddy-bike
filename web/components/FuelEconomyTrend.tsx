@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
-import { RideData } from '@/app/dashboard/page'
-import { SettingsData } from '@/app/dashboard/page'
+import { RideData, SettingsData } from '@/lib/types'
 
 interface FuelEconomyTrendProps {
   rides: RideData[]

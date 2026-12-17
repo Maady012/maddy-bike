@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import { onAuthStateChange } from '@/lib/firebase/client'
 import { User } from 'firebase/auth'
 import { subscribeToUserRides } from '@/lib/firebase/client'
-import { RideData } from '@/app/dashboard/page'
+import { RideData } from '@/lib/types'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/Tabs'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, BarChart, Bar, PieChart, Pie, Cell } from 'recharts'
 
