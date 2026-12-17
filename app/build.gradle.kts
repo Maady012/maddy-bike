@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.detekt)
     alias(libs.plugins.roborazzi)
-    alias(libs.plugins.google.gms)  // For google-services.json
+    alias(libs.plugins.google.services)  // For google-services.json
 }
 
 val keyProps = Properties().apply {
@@ -120,19 +120,17 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
 
     // Room Database
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    kapt(libs.androidx.room.compiler)
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    kapt("androidx.room:room-compiler:2.6.1")
 
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
-    implementation(libs.firebase.firestore.ktx)
-    implementation(libs.firebase.auth.play.services)
 
     // Google Sign-In
-    implementation(libs.google.sign.in)
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
 
     // OSMDroid for offline maps
     implementation(libs.osmdroid.android)
