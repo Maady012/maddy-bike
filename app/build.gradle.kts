@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    kotlin("kapt")  // For Room - version matches Kotlin
+    alias(libs.plugins.ksp)  // For Room - replaces KAPT
     alias(libs.plugins.detekt)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.google.services)  // For google-services.json
@@ -91,12 +91,6 @@ kotlin {
     }
 }
 
-// Configure KAPT to use language version 1.9
-kapt {
-    arguments {
-        arg("language-version", "1.9")
-    }
-}
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     // Pass language version to KAPT as well
@@ -140,7 +134,7 @@ dependencies {
     // Room Database
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    kapt(libs.androidx.room.compiler)
+    ksp(libs.androidx.room.compiler)
 
     // Firebase
     implementation(platform(libs.firebase.bom))
