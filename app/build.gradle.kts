@@ -91,10 +91,10 @@ kotlin {
     }
 }
 
-// Configure KAPT to use language version 1.9 via the kapt extension
-kapt {
-    kotlinOptions {
-        freeCompilerArgs = listOf("-language-version=1.9")
+// Configure KAPT stub generation tasks to use language version 1.9
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KaptGenerateStubs>().configureEach {
+    compilerOptions {
+        freeCompilerArgs.add("-language-version=1.9")
     }
 }
 
