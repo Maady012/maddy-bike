@@ -105,7 +105,7 @@ export function ComponentWearBars({ enginePct, brakePct, tirePct }: ComponentWea
 
       <div className="mt-4 p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
         <p className="text-xs text-gray-600 dark:text-gray-400 text-center">
-          Engine: Based on RPM × time | Brakes: Deceleration events > 5 km/h/s | Tires: Distance + lean angle estimation
+          Engine: Based on RPM × time | Brakes: Deceleration events &gt; 5 km/h/s | Tires: Distance + lean angle estimation
         </p>
       </div>
     </div>
