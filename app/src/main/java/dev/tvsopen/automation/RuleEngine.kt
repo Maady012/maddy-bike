@@ -132,14 +132,14 @@ class RuleEngine private constructor(
 
     private fun evaluateTelemetryTrigger(trigger: Trigger.Telemetry, telemetry: Telemetry): Boolean {
         val value = when (trigger.field) {
-            TelemetryField.SPEED -> telemetry.speedKmh ?: return false
-            TelemetryField.RPM -> telemetry.rpm ?: return false
-            TelemetryField.FUEL_BARS -> telemetry.fuelBars ?: return false
-            TelemetryField.FUEL_ECONOMY -> telemetry.fuelEconomy ?: return false
-            TelemetryField.BATTERY_VOLTAGE -> telemetry.batteryVoltage ?: return false
-            TelemetryField.ENGINE_TEMP -> telemetry.engineTemp ?: return false
+            TelemetryField.SPEED -> telemetry.speedKmh?.toDouble() ?: return false
+            TelemetryField.RPM -> telemetry.engineRpm?.toDouble() ?: return false
+            TelemetryField.FUEL_BARS -> telemetry.fuelBars?.toDouble() ?: return false
+            TelemetryField.FUEL_ECONOMY -> telemetry.instantEconomyKmpl?.toDouble() ?: return false
+            TelemetryField.BATTERY_VOLTAGE -> telemetry.batteryVoltage?.toDouble() ?: return false
+            TelemetryField.ENGINE_TEMP -> telemetry.engineTempC?.toDouble() ?: return false
             TelemetryField.ODOMETER -> telemetry.odometerKm ?: return false
-            TelemetryField.ECO_SCORE -> telemetry.ecoScore ?: return false
+            TelemetryField.ECO_SCORE -> 0.0 // Not available in Telemetry
         }
 
         return when (trigger.operator) {

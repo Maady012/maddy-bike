@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.detekt)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.google.services)  // For google-services.json
+    alias(libs.plugins.kotlin.serialization)
 }
 
 val keyProps = Properties().apply {
@@ -118,6 +119,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.kotlinx.coroutines.android)
+implementation(libs.kotlinx.serialization.json)
 
     // Jetpack Compose
     implementation(platform(libs.compose.bom))

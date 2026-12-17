@@ -1,7 +1,5 @@
 package dev.tvsopen.analytics.algorithms
 
-import dev.tvsopen.analytics.AnalyticsEntities.RideSummary
-
 /**
  * Ride segmentation and classification using Hidden Markov Model (3 states).
  *
@@ -411,7 +409,7 @@ class RideSegmenter {
     }
 }
 
-enum class SegmentType { CITY, HIGHWAY, IDLE, UNKNOWN }
+enum class SegmentType { CITY, HIGHWAY, IDLE, MIXED, UNKNOWN }
 enum class TripPurpose { COMMUTE, LEISURE, ERRAND, OTHER }
 
 data class Trip(

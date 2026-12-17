@@ -1,6 +1,6 @@
 package dev.tvsopen.analytics.algorithms
 
-import dev.tvsopen.analytics.AnalyticsEntities.RefillEvent
+import kotlin.math.max
 
 /**
  * Fuel economy modeling with exponential moving average and segment analysis.
@@ -218,10 +218,6 @@ data class RefillSegment(
     val mileageKmL: Float,
     val isColdStart: Boolean = false,
 )
-
-enum class SegmentType {
-    CITY, HIGHWAY, IDLE, MIXED, UNKNOWN
-}
 
 data class RideSegment(
     val type: SegmentType,

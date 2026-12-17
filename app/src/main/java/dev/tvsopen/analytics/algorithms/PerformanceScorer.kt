@@ -137,16 +137,16 @@ class PerformanceScorer {
             val gear = gears[i]
 
             // Expected RPM range for each gear at given speed (approximate for Jupiter 125)
-            val expectedRpmRange = when (gear) {
-                1 -> 2000..5000
-                2 -> 2000..5500
-                3 -> 2500..6000
-                4 -> 3000..6500
-                5 -> 3500..7000
-                else -> 1000..8000
+            val (rpmMin, rpmMax) = when (gear) {
+                1 -> 2000f to 5000f
+                2 -> 2000f to 5500f
+                3 -> 2500f to 6000f
+                4 -> 3000f to 6500f
+                5 -> 3500f to 7000f
+                else -> 1000f to 8000f
             }
 
-            if (rpm in expectedRpmRange) {
+            if (rpm >= rpmMin && rpm <= rpmMax) {
                 appropriateGearCount++
             }
             totalCount++

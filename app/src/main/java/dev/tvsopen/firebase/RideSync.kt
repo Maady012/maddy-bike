@@ -4,7 +4,7 @@ import android.content.Context
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
-import dev.tvsopen.analytics.AnalyticsEntities.RideSummary
+import dev.tvsopen.analytics.RideSummary
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

@@ -1,7 +1,5 @@
 package dev.tvsopen.analytics.algorithms
 
-import dev.tvsopen.analytics.AnalyticsEntities.RefillEvent
-
 /**
  * Predictive Range Engine using Kalman Filter.
  *
@@ -24,8 +22,8 @@ class RangePredictor {
         private const val PROCESS_NOISE_CONSUMPTION = 0.1 // Consumption rate process noise
         private const val MEASUREMENT_NOISE_FUEL = 0.25 // Fuel bar measurement noise (±0.25 bars)
         private const val MEASUREMENT_NOISE_CONSUMPTION = 0.5 // Consumption measurement noise
-        private const val TANK_CAPACITY_L = 5.0f // Jupiter 125 tank ~5L
-        private const val BARS_TO_LITERS = TANK_CAPACITY_L / 6.0f // 6 bars = 5L
+        private const val TANK_CAPACITY_L = 5.0 // Jupiter 125 tank ~5L
+        private const val BARS_TO_LITERS = TANK_CAPACITY_L / 6.0 // 6 bars = 5L
         private const val RESERVE_BARS = 1 // Reserve starts at 1 bar
     }
 
@@ -63,14 +61,14 @@ class RangePredictor {
         // State transition: fuel decreases based on consumption
         // x_k = F * x_{k-1}
         // F = [1, -dt/consumption; 0, 1] but we use distance directly
-        val fuelUsed = if (stateEstimate[1] > 0) distanceDeltaKm / stateEstimate[1] / BARS_TO_LITERS else 0.0
+        val fuelUsed = if (stateEstimate[1] > 0) distanceDeltaKm.toDouble() / stateEstimate[1] / BARS_TO_LITERS else 0.0
         stateEstimate[0] = maxOf(0.0, stateEstimate[0] - fuelUsed)
         // Consumption rate assumed constant (random walk)
         // stateEstimate[1] unchanged
 
         // Covariance prediction: P = F * P * F^T + Q
         val F = arrayOf(
-            doubleArrayOf(1.0, -distanceDeltaKm / maxOf(0.1, stateEstimate[1]) / BARS_TO_LITERS),
+            doubleArrayOf(1.0, -distanceDeltaKm.toDouble() / maxOf(0.1, stateEstimate[1]) / BARS_TO_LITERS),
             doubleArrayOf(0.0, 1.0),
         )
 

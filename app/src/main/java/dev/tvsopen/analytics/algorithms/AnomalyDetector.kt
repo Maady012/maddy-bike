@@ -3,6 +3,8 @@ package dev.tvsopen.analytics.algorithms
 import kotlin.math.sqrt
 import kotlin.math.log
 import kotlin.math.exp
+import kotlin.math.pow
+import kotlin.math.abs
 
 /**
  * Anomaly Detection using Isolation Forest (lightweight) + CUSUM.
@@ -238,6 +240,10 @@ class IsolationTree {
     private var splitValue: Double = 0.0
     private var size: Int = 0
     private var isLeaf = false
+
+    companion object {
+        private const val MAX_DEPTH = 10
+    }
 
     fun build(data: Array<DoubleArray>, depth: Int): IsolationTree {
         size = data.size

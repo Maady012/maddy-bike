@@ -4,7 +4,6 @@ import dev.tvsopen.analytics.algorithms.AnomalyDetector
 import dev.tvsopen.analytics.algorithms.FuelEconomyModel
 import dev.tvsopen.analytics.algorithms.PerformanceScorer
 import dev.tvsopen.analytics.algorithms.RangePredictor
-import dev.tvsopen.analytics.algorithms.RideSegmenter
 import dev.tvsopen.analytics.FuelJumpDetector
 import dev.tvsopen.analytics.RideTrackerManager
 import dev.tvsopen.protocol.DecodedFrame
@@ -12,7 +11,6 @@ import dev.tvsopen.session.Telemetry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 
 /**
@@ -53,7 +51,6 @@ class TelemetryPipeline private constructor(
 ) {
 
     // Processors
-    private val segmenter = RideSegmenter()
     private val fuelModel = FuelEconomyModel()
     private val rangePredictor = RangePredictor()
     private val performanceScorer = PerformanceScorer()
@@ -91,13 +88,13 @@ class TelemetryPipeline private constructor(
      */
     fun onTelemetry(telemetry: Telemetry, frame: DecodedFrame?) {
         // Extract values
-        val speed = telemetry.speedKmh ?: return
-        val rpm = telemetry.rpm ?: return
-        val gear = telemetry.gear ?: 0
-        val odometer = telemetry.odometerKm ?: return
+        val speed = telemetry.speedKmh?.toFloat() ?: return
+        val rpm = telemetry.engineRpm?.toFloat() ?: return
+        val gear = 0 // Not available in Telemetry, default to 0
+        val odometer = telemetry.odometerKm?.toFloat() ?: return
         val fuelBars = telemetry.fuelBars ?: return
-        val voltage = telemetry.batteryVoltage ?: 0.0
-        val temp = telemetry.engineTemp ?: 0.0
+        val voltage = telemetry.batteryVoltage?.toDouble() ?: 0.0
+        val temp = telemetry.engineTempC?.toDouble() ?: 0.0
         val now = if (telemetry.lastFrameAt > 0) telemetry.lastFrameAt else System.currentTimeMillis()
 
         // Calculate acceleration
@@ -112,9 +109,7 @@ class TelemetryPipeline private constructor(
         addToBuffer(timeBuffer, now)
         addToBuffer(distanceBuffer, odometer)
 
-        // Location if available
-        telemetry.latitude?.let { addToBuffer(latBuffer, it) }
-        telemetry.longitude?.let { addToBuffer(lngBuffer, it) }
+        // Location not available in Telemetry - would need GPS integration
 
         // Update predictors
         rangePredictor.addVoltageReading(voltage)
@@ -157,8 +152,8 @@ class TelemetryPipeline private constructor(
      * Called when a ride ends - computes final analytics.
      */
     fun onRideEnd(rideSummary: Any?) {
-        // Compute segments using HMM
-        val segments = segmenter.classifySegments(
+        // Compute segments using fuel model's segment classifier
+        val segments = fuelModel.classifySegments(
             speedBuffer, rpmBuffer, distanceBuffer, timeBuffer
         )
 
@@ -229,6 +224,6 @@ class TelemetryPipeline private constructor(
     }
 
     fun shutdown() {
-        scope.coroutineContext.cancel()
+        scope.coroutineContext.cancelChildren()
     }
 }
