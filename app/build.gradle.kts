@@ -86,6 +86,23 @@ kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_17
         allWarningsAsErrors = true
+        // KAPT doesn't support Kotlin 2.0 language version yet, use 1.9 for KAPT
+        freeCompilerArgs.add("-language-version=1.9")
+        freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
+    }
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    // Pass language version to KAPT as well
+    compilerOptions {
+        freeCompilerArgs.add("-language-version=1.9")
+    }
+}
+
+// Configure KAPT specifically to use language version 1.9
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KaptGenerateStubs>().configureEach {
+    compilerOptions {
+        freeCompilerArgs.add("-language-version=1.9")
     }
 }
 
