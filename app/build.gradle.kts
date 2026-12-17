@@ -93,8 +93,8 @@ kotlin {
 
 // Configure KAPT to use language version 1.9
 kapt {
-    kotlinOptions {
-        freeCompilerArgs = listOf("-language-version=1.9")
+    arguments {
+        arg("language-version", "1.9")
     }
 }
 
