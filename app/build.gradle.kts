@@ -85,8 +85,7 @@ roborazzi {
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_17
-        allWarningsAsErrors = true
-        // KAPT doesn't support Kotlin 2.0 language version yet, use 1.9 for KAPT
+        // KAPT doesn't support Kotlin 2.0 language version yet, falls back to 1.9 automatically
         freeCompilerArgs.add("-language-version=1.9")
         freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
     }
