@@ -1,0 +1,25 @@
+<resources>
+    <!-- Base application theme -->
+    <style name="Theme.MaddyBike" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/maddy_teal</item>
+        <item name="colorPrimaryContainer">@color/maddy_teal_container</item>
+        <item name="colorSecondary">@color/maddy_teal_secondary</item>
+        <item name="colorSecondaryContainer">@color/maddy_teal_secondary_container</item>
+        <item name="colorTertiary">@color/maddy_amber</item>
+        <item name="colorTertiaryContainer">@color/maddy_amber_container</item>
+        <item name="colorError">@color/maddy_red</item>
+        <item name="colorErrorContainer">@color/maddy_red_container</item>
+        <item name="colorSurface">@color/maddy_surface</item>
+        <item name="colorOnSurface">@color/maddy_on_surface</item>
+        <item name="colorOutline">@color/maddy_outline</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.MaddyBike.NoActionBar" parent="Theme.MaddyBike">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

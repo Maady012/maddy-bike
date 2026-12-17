@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "561833141079",
+    "project_id": "maddy-bike",
+    "storage_bucket": "maddy-bike.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:561833141079:android:db9d7c6cd50058958e9412",
+        "android_client_info": {
+          "package_name": "dev.tvsopen.maddybike"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDTAtikG4PLSkuPwFVi89Zk0EDvEcCjzA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

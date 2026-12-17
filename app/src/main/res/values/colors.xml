@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Maddy Bike Brand Colors -->
+    <color name="maddy_teal">#00BFA6</color>
+    <color name="maddy_teal_container">#00BFA6</color>
+    <color name="maddy_teal_secondary">#009688</color>
+    <color name="maddy_teal_secondary_container">#009688</color>
+    <color name="maddy_amber">#FFB300</color>
+    <color name="maddy_amber_container">#FFB300</color>
+    <color name="maddy_red">#D32F2F</color>
+    <color name="maddy_red_container">#D32F2F</color>
+    <color name="maddy_surface">#FFFFFF</color>
+    <color name="maddy_on_surface">#1D1D1D</color>
+    <color name="maddy_outline">#757575</color>
+
+    <!-- Dark theme overrides -->
+    <color name="maddy_teal_dark">#00BFA6</color>
+    <color name="maddy_teal_container_dark">#006D60</color>
+    <color name="maddy_teal_secondary_dark">#009688</color>
+    <color name="maddy_teal_secondary_container_dark">#004D40</color>
+    <color name="maddy_amber_dark">#FFB300</color>
+    <color name="maddy_amber_container_dark">#5C4000</color>
+    <color name="maddy_red_dark">#EF5350</color>
+    <color name="maddy_red_container_dark">#5C1A1A</color>
+    <color name="maddy_surface_dark">#121212</color>
+    <color name="maddy_on_surface_dark">#E6E6E6</color>
+    <color name="maddy_outline_dark">#909090</color>
+</resources>
