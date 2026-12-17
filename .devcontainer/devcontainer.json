@@ -1,0 +1,23 @@
+{
+  "name": "Maddy Bike",
+  "image": "mcr.microsoft.com/devcontainers/android:1-34",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "kotlin.kotlin",
+        "google.android-emulator",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "forwardPorts": [3000, 8080, 5555],
+  "remoteUser": "vscode"
+}
