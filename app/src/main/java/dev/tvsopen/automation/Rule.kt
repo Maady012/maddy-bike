@@ -1,6 +1,8 @@
 package dev.tvsopen.automation
 
 import dev.tvsopen.analytics.algorithms.AnomalyDetector
+import dev.tvsopen.analytics.algorithms.AnomalyType
+import dev.tvsopen.analytics.algorithms.AnomalySeverity
 import dev.tvsopen.session.Telemetry
 import kotlinx.serialization.Serializable
 
@@ -23,7 +25,7 @@ data class Rule(
 @Serializable
 sealed class Trigger {
     @Serializable data class Telemetry(val field: TelemetryField, val operator: Operator, val value: Double) : Trigger()
-    @Serializable data class Anomaly(val type: AnomalyDetector.AnomalyType?, val severity: AnomalyDetector.AnomalySeverity?) : Trigger()
+    @Serializable data class Anomaly(val type: AnomalyType?, val severity: AnomalySeverity?) : Trigger()
     @Serializable data class GeoFence(val lat: Double, val lng: Double, val radiusMeters: Double, val event: GeoEvent) : Trigger()
     @Serializable data class Time(val cronExpression: String) : Trigger() // e.g., "0 8 * * 1-5"
     @Serializable data class RideEvent(val event: RideEventType) : Trigger()
