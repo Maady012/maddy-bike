@@ -88,7 +88,7 @@ kotlin {
         jvmTarget = JvmTarget.JVM_17
         allWarningsAsErrors = true
         // KAPT doesn't support Kotlin 2.0 language version yet, use 1.9 for KAPT
-        languageVersion.set(KotlinVersion("1.9"))
+        languageVersion.set(KotlinVersion.VERSION_1_9)
         freeCompilerArgs.add("-Xopt-in=kotlin.RequiresOptIn")
     }
 }
