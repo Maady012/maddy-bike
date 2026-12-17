@@ -44,8 +44,6 @@ private fun MaddyLightColorScheme() = lightColorScheme(
     outlineVariant = Color(0xFFC4C7C6),
     inverseSurface = Color(0xFF2D3130),
     inverseOnSurface = Color(0xFFF1F0F0),
-    shadow = Color(0xFF000000),
-    scrim = Color(0xFF000000),
     surfaceTint = MaddyTeal,
 )
 
@@ -75,8 +73,6 @@ private fun MaddyDarkColorScheme() = darkColorScheme(
     outlineVariant = Color(0xFF444746),
     inverseSurface = Color(0xFFE6E6E5),
     inverseOnSurface = Color(0xFF2D3130),
-    shadow = Color(0xFF000000),
-    scrim = Color(0xFF000000),
     surfaceTint = MaddyTealLight,
 )
 

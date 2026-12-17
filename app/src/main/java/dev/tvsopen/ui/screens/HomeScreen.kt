@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.animateContentSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,6 +30,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.drawArc
+import androidx.compose.ui.graphics.drawscope.drawText
+import androidx.compose.ui.graphics.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -269,7 +273,7 @@ fun EcoGauge(score: Int, size: androidx.compose.ui.unit.Dp) {
             useCenter = false,
             topLeft = androidx.compose.ui.geometry.Offset(center.x - radius, center.y - radius),
             size = androidx.compose.ui.geometry.Size(radius * 2, radius * 2),
-            style = androidx.compose.ui.graphics.Stroke(width = strokeWidth, cap = androidx.compose.ui.graphics.StrokeCap.Round),
+            style = Stroke(width = strokeWidth, cap = Stroke.Cap.Round),
         )
 
         // Score arc with gradient
@@ -285,7 +289,7 @@ fun EcoGauge(score: Int, size: androidx.compose.ui.unit.Dp) {
             useCenter = false,
             topLeft = androidx.compose.ui.geometry.Offset(center.x - radius, center.y - radius),
             size = androidx.compose.ui.geometry.Size(radius * 2, radius * 2),
-            style = androidx.compose.ui.graphics.Stroke(width = strokeWidth, cap = androidx.compose.ui.graphics.StrokeCap.Round),
+            style = Stroke(width = strokeWidth, cap = Stroke.Cap.Round),
         )
 
         // Labels
@@ -323,7 +327,7 @@ fun RideControlSheet(
             .padding(16.dp)
             .height(if (isExpanded) 200.dp else 100.dp)
             .animateContentSize(),
-        elevation = 8.dp,
+        elevation = androidx.compose.material3.CardDefaults.cardElevation(defaultElevation = 8.dp),
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -415,67 +419,6 @@ data class TelemetryUiState(
     val rideDuration: Long = 0,
     val rideDistance: Float = 0f,
 )
-
-// Icons
-@Composable
-fun SpeedIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.Speed,
-        contentDescription = null,
-        modifier = Modifier.size(24.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
-    )
-}
-
-@Composable
-fun RpmIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.Tachometer,
-        contentDescription = null,
-        modifier = Modifier.size(24.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
-    )
-}
-
-@Composable
-fun FuelIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.LocalGasStation,
-        contentDescription = null,
-        modifier = Modifier.size(24.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
-    )
-}
-
-@Composable
-fun BatteryIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.BatteryFull,
-        contentDescription = null,
-        modifier = Modifier.size(24.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
-    )
-}
-
-@Composable
-fun TempIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.DeviceThermostat,
-        contentDescription = null,
-        modifier = Modifier.size(24.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
-    )
-}
-
-@Composable
-fun DteIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.DirectionsBike,
-        contentDescription = null,
-        modifier = Modifier.size(24.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
-    )
-}
 
 fun getEcoColor(score: Int): Color = when {
     score >= 80 -> Color.Green

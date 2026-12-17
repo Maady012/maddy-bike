@@ -1,6 +1,5 @@
 package dev.tvsopen.ui.screens
 
-import androidx.compose.animation.animateItemPlacement
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -102,9 +101,7 @@ fun RideHistoryItem(
 ) {
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxWidth()
-            .animateItemPlacement(),
+            .fillMaxWidth(),
         onClick = onClick,
     ) {
         androidx.compose.foundation.layout.Column(
