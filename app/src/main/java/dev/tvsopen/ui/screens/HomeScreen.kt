@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.tvsopen.ui.components.HeroTile
 import dev.tvsopen.ui.theme.MaddySurface
-import dev.tvsopen.ui.theme.MaddyTheme
+import dev.tvsopen.ui.theme.MaddyBike
 
 @Composable
 fun HomeScreen(
@@ -54,7 +54,7 @@ fun HomeScreen(
 ) {
     var expandedSheet by remember { mutableStateOf(false) }
 
-    MaddyTheme {
+    MaddyBike {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier.fillMaxSize(),

@@ -1,5 +1,6 @@
 package dev.tvsopen.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.item
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -32,8 +34,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.tvsopen.ui.theme.MaddySurface
-import dev.tvsopen.ui.theme.MaddyTheme
+import dev.tvsopen.ui.theme.MaddyBike
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DirectionsBike
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Eco
 
 @Composable
 fun RideHistoryScreen(
@@ -45,7 +52,7 @@ fun RideHistoryScreen(
     hasMore: Boolean = true,
     onLoadMore: () -> Unit,
 ) {
-    MaddyTheme {
+    MaddyBike {
         Column(modifier = Modifier.fillMaxSize()) {
             TopAppBar(
                 title = { Text("Ride History", fontWeight = FontWeight.Bold) },
@@ -77,7 +84,7 @@ fun RideHistoryScreen(
                     }
 
                     if (hasMore) {
-                        androidx.compose.foundation.lazy.item {
+                        item {
                             Button(
                                 onClick = onLoadMore,
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
