@@ -9,6 +9,7 @@ pluginManagement {
                 includeGroupByRegex("com\\.google.*")
                 includeGroupByRegex("androidx.*")
                 includeGroupByRegex("org\\.jetbrains\\.kotlin.*")
+includeGroupByRegex("io\\.github\\.takahirom.*")
             }
         }
         mavenCentral()
