@@ -34,13 +34,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.tvsopen.ui.theme.MaddyBike
-import androidx.compose.material3.icons.filled.Download
-import androidx.compose.material3.icons.filled.Delete
-import androidx.compose.material3.icons.filled.DirectionsBike
-import androidx.compose.material3.icons.filled.Timer
-import androidx.compose.material3.icons.filled.Speed
-import androidx.compose.material3.icons.filled.Eco
-import androidx.compose.material3.icons.filled.DirectionsRun
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DirectionsBike
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.DirectionsRun
 
 @Composable
 fun RideHistoryScreen(
