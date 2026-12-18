@@ -28,7 +28,7 @@ object FirestorePaths {
     fun ride(uid: String, rideId: String): DocumentReference = rides(uid).document(rideId)
 
     /** User's settings document. */
-    fun settings(uid: String): DocumentReference = user(uid).document(SETTINGS)
+    fun settings(uid: String): DocumentReference = user(uid).collection(SETTINGS).document("settings")
 
     /** Public config collection (app version, etc.). */
     fun publicConfig(): CollectionReference = FirebaseFirestore.getInstance().collection(PUBLIC)

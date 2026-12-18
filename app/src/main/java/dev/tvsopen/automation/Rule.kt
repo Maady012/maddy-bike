@@ -63,7 +63,7 @@ sealed class Condition {
 sealed class Action {
     @Serializable data class Notification(val title: String, val message: String, val priority: NotificationPriority) : Action()
     @Serializable data class LogEvent(val eventName: String, val metadata: Map<String, String>) : Action()
-    @Serializable data class SyncNow() : Action()
+    @Serializable data class SyncNow(val dummy: Boolean = false) : Action()
     @Serializable data class NavigateTo(val lat: Double, val lng: Double, val label: String) : Action()
     @Serializable data class ShowNearby(val type: NearbyType) : Action()
     @Serializable data class SetSetting(val key: String, val value: String) : Action()

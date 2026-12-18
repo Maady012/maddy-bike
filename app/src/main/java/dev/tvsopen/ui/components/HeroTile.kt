@@ -116,8 +116,8 @@ fun HeroTile(
                 // Progress ring
                 Canvas(modifier = Modifier.size(64.dp)) {
                     val strokeWidth = 6f
-                    val radius = (size.width - strokeWidth) / 2
-                    val center = Offset(size.width / 2f, size.height / 2f)
+                    val radius = (this.size.width - strokeWidth) / 2
+                    val center = Offset(this.size.width / 2f, this.size.height / 2f)
 
                     // Background ring
                     drawCircle(
@@ -156,21 +156,20 @@ fun HeroTile(
                             .align(Alignment.TopEnd)
                             .padding(4.dp),
                     ) {
-                        androidx.compose.animation.animateFloatAsState(
+                        val alpha by androidx.compose.animation.animateFloatAsState(
                             targetValue = 1f,
                             animationSpec = androidx.compose.animation.infiniteRepeatable(
                                 animation = androidx.compose.animation.tween(1000),
                                 repeatMode = androidx.compose.animation.RepeatMode.Reverse,
                             ),
-                        ).value.let { alpha ->
-                            Box(
-                                modifier = Modifier
-                                    .size(8.dp)
-                                    .graphicsLayer { this.alpha = alpha }
-                                    .background(color)
-                                    .clip(RoundedCornerShape(4.dp)),
-                            )
-                        }
+                        )
+                        Box(
+                            modifier = Modifier
+                                .size(8.dp)
+                                .graphicsLayer { this.alpha = alpha }
+                                .background(color)
+                                .clip(RoundedCornerShape(4.dp)),
+                        )
                     }
                 }
             }

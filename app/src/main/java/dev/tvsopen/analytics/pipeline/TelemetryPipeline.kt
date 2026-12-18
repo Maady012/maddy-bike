@@ -121,7 +121,7 @@ class TelemetryPipeline private constructor(
         // Anomaly detection (real-time)
         val fuelRate = if (speed > 0) (fuelBars * 5.0 / 6.0) / (speed / 100.0) else 0.0 // rough L/100km
         val throttle = gear / 5.0 // rough estimate
-        val anomalies = anomalyDetector.detect(speed.toDouble(), rpm.toDouble(), fuelRate, temp.toDouble(), voltage.toDouble(), throttle)
+        val anomalies = anomalyDetector.detect(speed.toDouble(), rpm.toDouble(), fuelRate, temp.toDouble(), voltage.toDouble(), throttle.toDouble())
         if (anomalies.isNotEmpty()) {
             // Emit anomalies to rule engine / notifications
             scope.launch { emitAnomalies(anomalies) }
@@ -139,13 +139,13 @@ class TelemetryPipeline private constructor(
         )
 
         // Feed fuel detector
-        fuelDetector.onSampleAndPersist(
+        scope.launch { fuelDetector.onSampleAndPersist(
             currentBars = fuelBars,
             currentPct = (fuelBars * 100f / 6f).coerceIn(0f, 100f),
             speedKmh = speed,
             odometerKm = odometer,
             nowMs = now,
-        )
+        ) }
 
         lastSpeed = speed
         lastTime = now

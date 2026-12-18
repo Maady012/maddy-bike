@@ -62,7 +62,7 @@ class AuthRepository private constructor(private val context: Context) {
     }
 
     /** Links the current user with Google credentials (for account linking). */
-    fun linkWithGoogle(account: GoogleSignInAccount): Task<FirebaseUser> {
+    fun linkWithGoogle(account: GoogleSignInAccount): com.google.android.gms.tasks.Task<com.google.firebase.auth.AuthResult> {
         return firebaseManager.linkWithGoogle(account)
     }
 

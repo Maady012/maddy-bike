@@ -183,8 +183,9 @@ class RuleEngine private constructor(
         is Condition.Or -> condition.conditions.any { evaluateCondition(it, telemetry) }
         is Condition.Not -> !evaluateCondition(condition.condition, telemetry)
         is Condition.SpeedRange -> {
-            val speed = telemetry.speedKmh ?: return false
-            speed >= condition.min && speed <= condition.max
+            telemetry.speedKmh?.let { speed ->
+                speed >= condition.min && speed <= condition.max
+            } ?: false
         }
         is Condition.TimeWindow -> {
             val now = java.util.Calendar.getInstance()
@@ -194,13 +195,15 @@ class RuleEngine private constructor(
                     condition.daysOfWeek.contains(day)
         }
         is Condition.FuelAbove -> {
-            val bars = telemetry.fuelBars ?: return false
-            bars >= condition.bars
+            telemetry.fuelBars?.let { bars ->
+                bars >= condition.bars
+            } ?: false
         }
         is Condition.BatteryAbove -> {
-            val voltage = telemetry.batteryVoltage ?: return false
-            val pct = (voltage / 14.4 * 100).coerceIn(0.0, 100.0)
-            pct >= condition.percent
+            telemetry.batteryVoltage?.let { voltage ->
+                val pct = (voltage / 14.4 * 100).coerceIn(0.0, 100.0)
+                pct >= condition.percent
+            } ?: false
         }
     }
 
@@ -309,6 +312,6 @@ class RuleEngine private constructor(
     }
 
     fun shutdown() {
-        scope.cancel()
+        scope.coroutineContext.cancel()
     }
 }
