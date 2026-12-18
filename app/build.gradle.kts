@@ -31,6 +31,13 @@ android {
         versionName = "1.0.0"
     }
 
+    // Force BouncyCastle version compatible with Java 17 (major version 61)
+    configurations.all {
+        resolutionStrategy {
+            force("org.bouncycastle:bcprov-jdk18on:1.80")
+        }
+    }
+
     signingConfigs {
         if (hasReleaseKey) {
             create("release") {
@@ -120,9 +127,6 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.kotlinx.coroutines.android)
 implementation(libs.kotlinx.serialization.json)
-
-    // BouncyCastle for KSP - use version compatible with Java 17
-    implementation("org.bouncycastle:bcprov-jdk18on:1.80")
 
     // Jetpack Compose
     implementation(platform(libs.compose.bom))
