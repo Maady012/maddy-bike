@@ -1,7 +1,6 @@
 package dev.tvsopen.ui.screens
 
 import androidx.compose.animation.animateFloatAsState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,10 +31,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.drawArc
-import androidx.compose.ui.graphics.drawscope.drawText
 import androidx.compose.ui.graphics.Stroke
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.drawArc
+import androidx.compose.ui.graphics.drawscope.drawText
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -255,18 +254,18 @@ fun EcoScoreCard(score: Int) {
 }
 
 @Composable
-fun EcoGauge(score: Int, size: androidx.compose.ui.unit.Dp) {
+fun EcoGauge(score: Int, sizeDp: androidx.compose.ui.unit.Dp) {
     val animatedScore by animateFloatAsState(
         targetValue = score.toFloat(),
         animationSpec = spring(dampingRatio = 0.8f, stiffness = 150f),
     )
 
     Canvas(
-        modifier = Modifier.size(size),
+        modifier = Modifier.size(sizeDp),
     ) {
         val strokeWidth = 12f
-        val radius = (size.width - strokeWidth) / 2
-        val center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height / 2f)
+        val radius = (this.size.width - strokeWidth) / 2
+        val center = androidx.compose.ui.geometry.Offset(this.size.width / 2f, this.size.height / 2f)
 
         // Background track
         drawArc(
@@ -279,7 +278,7 @@ fun EcoGauge(score: Int, size: androidx.compose.ui.unit.Dp) {
             style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
         )
 
-        // Score arc with gradient
+        // Score arc
         val progress = (animatedScore / 100f).coerceIn(0f, 1f)
         val sweepAngle = 270f * progress
 

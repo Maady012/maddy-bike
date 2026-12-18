@@ -84,7 +84,7 @@ fun RideHistoryScreen(
                     }
 
                     if (hasMore) {
-                        item {
+                        items(1) {
                             Button(
                                 onClick = onLoadMore,
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
