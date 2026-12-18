@@ -253,7 +253,7 @@ class InboundLayoutPinTest {
         assertEquals(0xFFL, f.field(Field.END_BYTE))
         assertEquals(
             listOf(0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 19),
-            f.values.keys.toList(),
+            f.values.keys.sorted(),
         )
     }
 
