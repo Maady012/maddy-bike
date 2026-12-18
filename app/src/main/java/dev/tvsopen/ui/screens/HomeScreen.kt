@@ -24,11 +24,11 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.filled.Rpm
-import androidx.compose.material.icons.filled.Fuel
-import androidx.compose.material.icons.filled.BatteryFull
-import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.DirectionsRun
+import androidx.compose.material3.icons.filled.Rpm
+import androidx.compose.material3.icons.filled.Fuel
+import androidx.compose.material3.icons.filled.BatteryFull
+import androidx.compose.material3.icons.filled.Thermostat
+import androidx.compose.material3.icons.filled.DirectionsRun
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
