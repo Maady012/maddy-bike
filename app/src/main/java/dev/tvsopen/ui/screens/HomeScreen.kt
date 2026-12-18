@@ -25,12 +25,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.filled.Rpm
-import androidx.compose.material.icons.filled.Fuel
-import androidx.compose.material.icons.filled.BatteryFull
-import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.DirectionsRun
-import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -168,7 +163,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "SPEED",
                 value = telemetry.speed,
                 unit = "km/h",
-                icon = { Icon(imageVector = androidx.compose.material.icons.filled.Speed, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = Icons.Filled.Speed, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
                 isLive = true,
             )
@@ -177,7 +172,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "RPM",
                 value = telemetry.rpm,
                 unit = "",
-                icon = { Icon(imageVector = androidx.compose.material.icons.filled.Rpm, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = Icons.Filled.Rpm, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color(0xFFF97316), // Orange
                 isLive = true,
             )
@@ -186,7 +181,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "FUEL",
                 value = telemetry.fuelBars * 100f / 6f,
                 unit = "%",
-                icon = { Icon(imageVector = androidx.compose.material.icons.filled.Fuel, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = Icons.Filled.Fuel, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color(0xFFEAB308), // Amber
                 isLive = true,
             )
@@ -202,7 +197,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "BATTERY",
                 value = telemetry.batteryVoltage,
                 unit = "V",
-                icon = { Icon(imageVector = androidx.compose.material.icons.filled.BatteryFull, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = Icons.Filled.BatteryFull, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Green,
                 isLive = true,
             )
@@ -211,7 +206,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "TEMP",
                 value = telemetry.engineTemp,
                 unit = "°C",
-                icon = { Icon(imageVector = androidx.compose.material.icons.filled.Thermostat, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = Icons.Filled.Thermostat, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Red,
                 isLive = true,
             )
@@ -220,7 +215,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "DTE",
                 value = telemetry.dte,
                 unit = "km",
-                icon = { Icon(imageVector = androidx.compose.material.icons.filled.DirectionsRun, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = Icons.Filled.DirectionsRun, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Blue,
                 isLive = true,
             )
