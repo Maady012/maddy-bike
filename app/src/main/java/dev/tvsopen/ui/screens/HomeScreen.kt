@@ -20,6 +20,11 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.filled.Rpm
+import androidx.compose.material.icons.filled.Fuel
+import androidx.compose.material.icons.filled.BatteryFull
+import androidx.compose.material.icons.filled.Thermostat
+import androidx.compose.material.icons.filled.DirectionsRun
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Stroke
 import androidx.compose.ui.graphics.StrokeCap
@@ -155,7 +161,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "SPEED",
                 value = telemetry.speed,
                 unit = "km/h",
-                icon = { SpeedIcon() },
+                icon = { Icon(imageVector = androidx.compose.material.icons.filled.Speed, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
                 isLive = true,
             )
@@ -164,7 +170,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "RPM",
                 value = telemetry.rpm,
                 unit = "",
-                icon = { RpmIcon() },
+                icon = { Icon(imageVector = androidx.compose.material.icons.filled.Rpm, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color(0xFFF97316), // Orange
                 isLive = true,
             )
@@ -173,7 +179,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "FUEL",
                 value = telemetry.fuelBars * 100f / 6f,
                 unit = "%",
-                icon = { FuelIcon() },
+                icon = { Icon(imageVector = androidx.compose.material.icons.filled.Fuel, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color(0xFFEAB308), // Amber
                 isLive = true,
             )
@@ -189,7 +195,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "BATTERY",
                 value = telemetry.batteryVoltage,
                 unit = "V",
-                icon = { BatteryIcon() },
+                icon = { Icon(imageVector = androidx.compose.material.icons.filled.BatteryFull, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Green,
                 isLive = true,
             )
@@ -198,7 +204,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "TEMP",
                 value = telemetry.engineTemp,
                 unit = "°C",
-                icon = { TempIcon() },
+                icon = { Icon(imageVector = androidx.compose.material.icons.filled.Thermostat, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Red,
                 isLive = true,
             )
@@ -207,7 +213,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "DTE",
                 value = telemetry.dte,
                 unit = "km",
-                icon = { DteIcon() },
+                icon = { Icon(imageVector = androidx.compose.material.icons.filled.DirectionsRun, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Blue,
                 isLive = true,
             )
@@ -219,7 +225,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
 fun EcoScoreCard(score: Int) {
     Card(
         modifier = Modifier.fillMaxWidth().padding(16.dp),
-        elevation = 4.dp,
+        elevation = androidx.compose.material3.CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
         androidx.compose.foundation.layout.Column(
             modifier = Modifier.padding(24.dp),
@@ -264,8 +270,8 @@ fun EcoGauge(score: Int, sizeDp: androidx.compose.ui.unit.Dp) {
         modifier = Modifier.size(sizeDp),
     ) {
         val strokeWidth = 12f
-        val radius = (this.size.width - strokeWidth) / 2
-        val center = androidx.compose.ui.geometry.Offset(this.size.width / 2f, this.size.height / 2f)
+        val radius = (size.width - strokeWidth) / 2
+        val center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height / 2f)
 
         // Background track
         drawArc(

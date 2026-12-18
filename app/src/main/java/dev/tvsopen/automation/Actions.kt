@@ -179,7 +179,7 @@ object RuleTemplates {
         )
     }
 
-    fun homeArrivalRule(homeLat: Double, homeLng: Double, radiusM: Double = 100): Rule {
+    fun homeArrivalRule(homeLat: Double, homeLng: Double, radiusM: Double = 100.0): Rule {
         return Rule(
             name = "Home Arrival",
             description = "Log ride when arriving home",
@@ -199,7 +199,7 @@ object RuleTemplates {
         )
     }
 
-    fun workArrivalRule(workLat: Double, workLng: Double, radiusM: Double = 100): Rule {
+    fun workArrivalRule(workLat: Double, workLng: Double, radiusM: Double = 100.0): Rule {
         return Rule(
             name = "Work Arrival",
             description = "Log ride when arriving at work",

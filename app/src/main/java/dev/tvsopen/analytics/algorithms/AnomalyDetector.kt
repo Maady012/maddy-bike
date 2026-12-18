@@ -1,9 +1,7 @@
 package dev.tvsopen.analytics.algorithms
 
 import kotlin.math.sqrt
-import kotlin.math.log
 import kotlin.math.exp
-import kotlin.math.pow
 import kotlin.math.abs
 
 /**
@@ -139,7 +137,7 @@ class AnomalyDetector {
 
         // Normalize: c(n) = 2H(n-1) - 2(n-1)/n where H is harmonic number
         val n = SUBSAMPLE_SIZE.toDouble()
-        val c = 2 * (kotlin.math.log(n - 1) + 0.5772156649) - 2 * (n - 1) / n
+        val c = 2 * (Math.log(n - 1) + 0.5772156649) - 2 * (n - 1) / n
         return Math.pow(2.0, -avgPathLength / c)
     }
 
@@ -255,8 +253,8 @@ class IsolationTree {
         // Random feature and split value
         splitFeature = (0..5).random()
         val values = data.map { it[splitFeature] }.toDoubleArray()
-        val minVal = values.minOrNull() ?: 0.0
-        val maxVal = values.maxOrNull() ?: 1.0
+        val minVal = values.minOrNull()?.toDouble() ?: 0.0
+        val maxVal = values.maxOrNull()?.toDouble() ?: 1.0
         splitValue = minVal + (maxVal - minVal) * Math.random()
 
         val leftData = mutableListOf<DoubleArray>()
@@ -289,7 +287,7 @@ class IsolationTree {
 
     private fun c(n: Int): Double {
         if (n <= 1) return 0.0
-        return 2 * (kotlin.math.log(n - 1.toDouble()) + 0.5772156649) - 2 * (n - 1).toDouble() / n
+        return 2 * (Math.log((n - 1).toDouble()) + 0.5772156649) - 2 * (n - 1).toDouble() / n
     }
 }
 

@@ -203,7 +203,7 @@ class PerformanceScorer {
         val tireWearPct = (distanceKm * TIRE_WEAR_PER_KM * tireWearFactor * 100).coerceIn(0f, 100f)
 
         // Engine wear: based on engine hours (1% per 100 engine hours)
-        val engineWearPct = (engineHours / 100.0 * 100.0).coerceIn(0f, 100f).toFloat()
+        val engineWearPct = (engineHours / 100.0 * 100.0).coerceIn(0.0, 100.0).toFloat()
 
         return ComponentWear(
             engineHours = engineHours.toFloat(),

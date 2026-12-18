@@ -41,6 +41,7 @@ import androidx.compose.material.icons.filled.DirectionsBike
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.DirectionsRun
 
 @Composable
 fun RideHistoryScreen(
@@ -157,10 +158,10 @@ fun RideHistoryItem(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround,
             ) {
-                StatColumn(label = "Distance", value = "${String.format("%.1f", ride.distanceKm)} km", icon = { DistanceIcon() })
-                StatColumn(label = "Duration", value = ride.formattedDuration, icon = { DurationIcon() })
-                StatColumn(label = "Avg Speed", value = "${String.format("%.1f", ride.avgSpeedKmh)} km/h", icon = { SpeedIcon() })
-                StatColumn(label = "Economy", value = "${String.format("%.1f", ride.fuelEconomyKmL)} km/L", icon = { EconomyIcon() })
+                StatColumn(label = "Distance", value = "${String.format("%.1f", ride.distanceKm)} km", icon = { Icon(imageVector = androidx.compose.material.icons.filled.DirectionsBike, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Duration", value = ride.formattedDuration, icon = { Icon(imageVector = androidx.compose.material.icons.filled.Timer, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Avg Speed", value = "${String.format("%.1f", ride.avgSpeedKmh)} km/h", icon = { Icon(imageVector = androidx.compose.material.icons.filled.Speed, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Economy", value = "${String.format("%.1f", ride.fuelEconomyKmL)} km/L", icon = { Icon(imageVector = androidx.compose.material.icons.filled.Eco, contentDescription = null, modifier = Modifier.size(20.dp)) })
             }
 
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(12.dp))

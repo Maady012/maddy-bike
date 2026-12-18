@@ -15,7 +15,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.cancel
 
 /**
  * Telemetry Processing Pipeline.
@@ -139,13 +138,15 @@ class TelemetryPipeline private constructor(
         )
 
         // Feed fuel detector
-        scope.launch { fuelDetector.onSampleAndPersist(
-            currentBars = fuelBars,
-            currentPct = (fuelBars * 100f / 6f).coerceIn(0f, 100f),
-            speedKmh = speed,
-            odometerKm = odometer,
-            nowMs = now,
-        ) }
+        scope.launch {
+            fuelDetector.onSampleAndPersist(
+                currentBars = fuelBars,
+                currentPct = (fuelBars * 100f / 6f).coerceIn(0f, 100f),
+                speedKmh = speed,
+                odometerKm = odometer,
+                nowMs = now,
+            )
+        }
 
         lastSpeed = speed
         lastTime = now
