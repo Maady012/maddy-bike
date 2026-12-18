@@ -40,6 +40,8 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.LocalGasStation
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Delete
 
 @Composable
 fun RideHistoryScreen(

@@ -4,6 +4,7 @@ import kotlin.math.sqrt
 import kotlin.math.exp
 import kotlin.math.abs
 import kotlin.math.log
+import pow
 
 /**
  * Anomaly Detection using Isolation Forest (lightweight) + CUSUM.
@@ -139,7 +140,7 @@ class AnomalyDetector {
         // Normalize: c(n) = 2H(n-1) - 2(n-1)/n where H is harmonic number
         val n = SUBSAMPLE_SIZE.toDouble()
         val c = 2 * (log(n - 1) + 0.5772156649) - 2 * (n - 1) / n
-        return kotlin.math.pow(2.0, -avgPathLength / c)
+        return pow(2.0, -avgPathLength / c)
     }
 
     private fun classifyAnomalyType(sample: DoubleArray): AnomalyType {

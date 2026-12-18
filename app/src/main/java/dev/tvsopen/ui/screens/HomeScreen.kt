@@ -26,11 +26,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Rpm
-import androidx.compose.material.icons.filled.Fuel
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.LocalGasStation
 import androidx.compose.material.icons.filled.BatteryFull
-import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.DirectionsRun
+import androidx.compose.material.icons.filled.ThermostatAuto
+import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -158,7 +158,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Row 1: Speed, RPM, Fuel
+        // Row 1: Speed, RPM, LocalGasStation
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -177,7 +177,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "RPM",
                 value = telemetry.rpm,
                 unit = "",
-                icon = { Icon(imageVector = Rpm, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = Settings, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color(0xFFF97316), // Orange
                 isLive = true,
             )
@@ -186,7 +186,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "FUEL",
                 value = telemetry.fuelBars * 100f / 6f,
                 unit = "%",
-                icon = { Icon(imageVector = Fuel, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = LocalGasStation, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color(0xFFEAB308), // Amber
                 isLive = true,
             )
