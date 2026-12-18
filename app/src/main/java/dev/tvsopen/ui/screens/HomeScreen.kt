@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.drawArc
 import androidx.compose.ui.graphics.drawscope.drawCircle
 import androidx.compose.ui.graphics.drawscope.drawText
+import androidx.compose.ui.graphics.layer.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
