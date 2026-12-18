@@ -109,7 +109,7 @@ class TelemetryPipeline private constructor(
         addToBuffer(speedBuffer, speed)
         addToBuffer(rpmBuffer, rpm)
         addToBuffer(gearBuffer, gear)
-        addToBuffer(accelBuffer, accel)
+        addToBuffer(accelBuffer, accel.toFloat())
         addToBuffer(timeBuffer, now)
         addToBuffer(distanceBuffer, odometer)
 

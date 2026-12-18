@@ -34,9 +34,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.tvsopen.ui.theme.MaddyBike
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DirectionsBike
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.LocalGasStation
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Delete
 
 @Composable
 fun RideHistoryScreen(
@@ -153,10 +156,10 @@ fun RideHistoryItem(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround,
             ) {
-                StatColumn(label = "Distance", value = "${String.format("%.1f", ride.distanceKm)} km", icon = { Icon(imageVector = Icons.Filled.DirectionsBike, contentDescription = null, modifier = Modifier.size(20.dp)) })
-                StatColumn(label = "Duration", value = ride.formattedDuration, icon = { Icon(imageVector = Icons.Filled.Timer, contentDescription = null, modifier = Modifier.size(20.dp)) })
-                StatColumn(label = "Avg Speed", value = "${String.format("%.1f", ride.avgSpeedKmh)} km/h", icon = { Icon(imageVector = Icons.Filled.Speed, contentDescription = null, modifier = Modifier.size(20.dp)) })
-                StatColumn(label = "Economy", value = "${String.format("%.1f", ride.fuelEconomyKmL)} km/L", icon = { Icon(imageVector = Icons.Filled.LocalGasStation, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Distance", value = "${String.format("%.1f", ride.distanceKm)} km", icon = { Icon(imageVector = DirectionsBike, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Duration", value = ride.formattedDuration, icon = { Icon(imageVector = Timer, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Avg Speed", value = "${String.format("%.1f", ride.avgSpeedKmh)} km/h", icon = { Icon(imageVector = Speed, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Economy", value = "${String.format("%.1f", ride.fuelEconomyKmL)} km/L", icon = { Icon(imageVector = LocalGasStation, contentDescription = null, modifier = Modifier.size(20.dp)) })
             }
 
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(12.dp))
@@ -196,14 +199,14 @@ fun RideHistoryItem(
                 ) {
                     IconButton(onClick = onExportGpx) {
                         Icon(
-                            imageVector = Icons.Filled.Download,
+                            imageVector = Download,
                             contentDescription = "Export GPX",
                             tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
                         )
                     }
                     IconButton(onClick = onDelete) {
                         Icon(
-                            imageVector = Icons.Filled.Delete,
+                            imageVector = Delete,
                             contentDescription = "Delete",
                             tint = androidx.compose.material3.MaterialTheme.colorScheme.error,
                         )
