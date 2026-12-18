@@ -1,0 +1,10 @@
+
+# Build outputs
+app/build/
+build/
+.gradle/
+.kotlin/
+local.properties
+*.apk
+*.aar
+*.jar
