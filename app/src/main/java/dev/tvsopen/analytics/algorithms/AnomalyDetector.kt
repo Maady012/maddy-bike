@@ -4,7 +4,7 @@ import kotlin.math.sqrt
 import kotlin.math.exp
 import kotlin.math.abs
 import kotlin.math.log
-import pow
+import kotlin.math.pow
 
 /**
  * Anomaly Detection using Isolation Forest (lightweight) + CUSUM.

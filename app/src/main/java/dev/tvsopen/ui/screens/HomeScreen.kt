@@ -211,7 +211,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "TEMP",
                 value = telemetry.engineTemp,
                 unit = "°C",
-                icon = { Icon(imageVector = Thermostat, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = ThermostatAuto, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Red,
                 isLive = true,
             )
@@ -220,7 +220,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
                 label = "DTE",
                 value = telemetry.dte,
                 unit = "km",
-                icon = { Icon(imageVector = DirectionsRun, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = DirectionsCar, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Blue,
                 isLive = true,
             )
