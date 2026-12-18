@@ -65,6 +65,7 @@ class MapsNotificationListener : NotificationListenerService() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        initNavWatchdog()
     }
 
     override fun onDestroy() {
@@ -458,26 +459,30 @@ class MapsNotificationListener : NotificationListenerService() {
     // Some maps apps leave the navigation notification posted after the ride
     // ends. A watchdog clears the HUD when no new step arrives in time.
     private var lastNavStepAt = 0L
-    private val navWatchdog: Runnable = Runnable {
-        val quietMs = System.currentTimeMillis() - lastNavStepAt
-        // Maps stops reposting while it is backgrounded — opening the camera
-        // is enough. Silence is therefore not evidence the route ended: if the
-        // ongoing navigation notification is still there, keep the last step
-        // on the cluster and check again later. Only a genuinely gone route
-        // should blank the HUD.
-        // If the OEM has unbound us we cannot see notifications at all; do
-        // not turn that blindness into a cleared cluster.
-        val stillLive = !bound.value ||
-            activeNavPackage?.let { hasLiveNavNotification(it) } == true
-        if (NavWatchdogPolicy.shouldClear(Session.hud.value.active, quietMs, NAV_STALE_MS, stillLive)) {
-            Log.i(TAG, "navigation step timed out; clearing HUD")
-            Session.onHud { it.copy(active = false) }
-            activeNavKey = null
-            activeNavPackage = null
-            _navigating.value = false
-            _instruction.value = null
-        } else if (Session.hud.value.active && stillLive) {
-            handler.postDelayed(navWatchdog, NAV_STALE_MS)
+    private lateinit var navWatchdog: Runnable
+
+    private fun initNavWatchdog() {
+        navWatchdog = Runnable {
+            val quietMs = System.currentTimeMillis() - lastNavStepAt
+            // Maps stops reposting while it is backgrounded — opening the camera
+            // is enough. Silence is therefore not evidence the route ended: if the
+            // ongoing navigation notification is still there, keep the last step
+            // on the cluster and check again later. Only a genuinely gone route
+            // should blank the HUD.
+            // If the OEM has unbound us we cannot see notifications at all; do
+            // not turn that blindness into a cleared cluster.
+            val stillLive = !bound.value ||
+                activeNavPackage?.let { hasLiveNavNotification(it) } == true
+            if (NavWatchdogPolicy.shouldClear(Session.hud.value.active, quietMs, NAV_STALE_MS, stillLive)) {
+                Log.i(TAG, "navigation step timed out; clearing HUD")
+                Session.onHud { it.copy(active = false) }
+                activeNavKey = null
+                activeNavPackage = null
+                _navigating.value = false
+                _instruction.value = null
+            } else if (Session.hud.value.active && stillLive) {
+                handler.postDelayed(navWatchdog, NAV_STALE_MS)
+            }
         }
     }
 

@@ -240,7 +240,7 @@ object RuleTemplates {
         return Rule(
             name = "Battery Health Monitor",
             description = "Warn when battery health drops below 40%",
-            trigger = Trigger.Battery(levelPercent = 40, operator = Operator.LTE),
+            trigger = Trigger.Battery(levelPercent = 40.0, operator = Operator.LTE),
             condition = Condition.Always(),
             actions = listOf(
                 Actions.batteryHealthWarning(40f, 30),

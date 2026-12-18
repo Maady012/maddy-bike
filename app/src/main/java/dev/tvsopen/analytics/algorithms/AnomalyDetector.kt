@@ -279,9 +279,9 @@ class IsolationTree {
             return depth + c(size)
         }
         return if (sample[splitFeature] < splitValue) {
-            left?.pathLength(sample, depth + 1) ?: depth
+            left?.pathLength(sample, depth + 1) ?: depth.toDouble()
         } else {
-            right?.pathLength(sample, depth + 1) ?: depth
+            right?.pathLength(sample, depth + 1) ?: depth.toDouble()
         }
     }
 
