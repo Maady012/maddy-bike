@@ -2,9 +2,12 @@ package dev.tvsopen.ui.screens
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.Canvas
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,8 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -29,6 +30,7 @@ import androidx.compose.material3.icons.filled.Fuel
 import androidx.compose.material3.icons.filled.BatteryFull
 import androidx.compose.material3.icons.filled.Thermostat
 import androidx.compose.material3.icons.filled.DirectionsRun
+import androidx.compose.material3.icons.filled.Speed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Stroke
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.drawArc
+import androidx.compose.ui.graphics.drawscope.drawCircle
 import androidx.compose.ui.graphics.drawscope.drawText
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -242,7 +245,7 @@ fun EcoScoreCard(score: Int) {
             )
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(16.dp))
 
-            EcoGauge(score = score, size = 200.dp)
+            EcoGauge(score = score, sizeDp = 200.dp)
 
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(16.dp))
 
@@ -274,7 +277,7 @@ fun EcoGauge(score: Int, sizeDp: androidx.compose.ui.unit.Dp) {
     ) {
         val strokeWidth = 12f
         val radius = (this.size.width - strokeWidth) / 2
-        val center = androidx.compose.ui.geometry.Offset(this.size.width / 2f, this.size.height / 2f)
+        val center = Offset(this.size.width / 2f, this.size.height / 2f)
 
         // Background track
         drawArc(
@@ -282,8 +285,8 @@ fun EcoGauge(score: Int, sizeDp: androidx.compose.ui.unit.Dp) {
             startAngle = 135f,
             sweepAngle = 270f,
             useCenter = false,
-            topLeft = androidx.compose.ui.geometry.Offset(center.x - radius, center.y - radius),
-            size = androidx.compose.ui.geometry.Size(radius * 2, radius * 2),
+            topLeft = Offset(center.x - radius, center.y - radius),
+            size = Size(radius * 2, radius * 2),
             style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
         )
 
@@ -298,8 +301,8 @@ fun EcoGauge(score: Int, sizeDp: androidx.compose.ui.unit.Dp) {
             startAngle = 135f,
             sweepAngle = sweepAngle,
             useCenter = false,
-            topLeft = androidx.compose.ui.geometry.Offset(center.x - radius, center.y - radius),
-            size = androidx.compose.ui.geometry.Size(radius * 2, radius * 2),
+            topLeft = Offset(center.x - radius, center.y - radius),
+            size = Size(radius * 2, radius * 2),
             style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
         )
 
@@ -308,13 +311,13 @@ fun EcoGauge(score: Int, sizeDp: androidx.compose.ui.unit.Dp) {
             text = "Poor",
             color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 12.sp,
-            topLeft = androidx.compose.ui.geometry.Offset(center.x - radius * 1.2f, center.y + radius * 0.1f),
+            topLeft = Offset(center.x - radius * 1.2f, center.y + radius * 0.1f),
         )
         drawText(
             text = "Excellent",
             color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 12.sp,
-            topLeft = androidx.compose.ui.geometry.Offset(center.x + radius * 0.3f, center.y + radius * 0.1f),
+            topLeft = Offset(center.x + radius * 0.3f, center.y + radius * 0.1f),
         )
     }
 }

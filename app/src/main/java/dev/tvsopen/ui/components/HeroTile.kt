@@ -1,11 +1,10 @@
 package dev.tvsopen.ui.components
 
 import androidx.compose.animation.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.infiniteRepeatable
-import androidx.compose.animation.tween
-import androidx.compose.animation.RepeatMode
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -156,11 +155,11 @@ fun HeroTile(
                             .align(Alignment.TopEnd)
                             .padding(4.dp),
                     ) {
-                        val alpha by androidx.compose.animation.animateFloatAsState(
+                        val alpha by animateFloatAsState(
                             targetValue = 1f,
-                            animationSpec = androidx.compose.animation.infiniteRepeatable(
-                                animation = androidx.compose.animation.tween(1000),
-                                repeatMode = androidx.compose.animation.RepeatMode.Reverse,
+                            animationSpec = infiniteRepeatable(
+                                animation = tween(1000),
+                                repeatMode = RepeatMode.Reverse,
                             ),
                         )
                         Box(

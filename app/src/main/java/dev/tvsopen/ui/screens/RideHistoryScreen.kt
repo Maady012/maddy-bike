@@ -41,7 +41,6 @@ import androidx.compose.material3.icons.filled.Timer
 import androidx.compose.material3.icons.filled.Speed
 import androidx.compose.material3.icons.filled.Eco
 import androidx.compose.material3.icons.filled.DirectionsRun
-import androidx.compose.material3.icons.filled.DirectionsRun
 
 @Composable
 fun RideHistoryScreen(
@@ -158,10 +157,10 @@ fun RideHistoryItem(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround,
             ) {
-                StatColumn(label = "Distance", value = "${String.format("%.1f", ride.distanceKm)} km", icon = { Icon(imageVector = androidx.compose.material.icons.filled.DirectionsBike, contentDescription = null, modifier = Modifier.size(20.dp)) })
-                StatColumn(label = "Duration", value = ride.formattedDuration, icon = { Icon(imageVector = androidx.compose.material.icons.filled.Timer, contentDescription = null, modifier = Modifier.size(20.dp)) })
-                StatColumn(label = "Avg Speed", value = "${String.format("%.1f", ride.avgSpeedKmh)} km/h", icon = { Icon(imageVector = androidx.compose.material.icons.filled.Speed, contentDescription = null, modifier = Modifier.size(20.dp)) })
-                StatColumn(label = "Economy", value = "${String.format("%.1f", ride.fuelEconomyKmL)} km/L", icon = { Icon(imageVector = androidx.compose.material.icons.filled.Eco, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Distance", value = "${String.format("%.1f", ride.distanceKm)} km", icon = { Icon(imageVector = DirectionsBike, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Duration", value = ride.formattedDuration, icon = { Icon(imageVector = Timer, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Avg Speed", value = "${String.format("%.1f", ride.avgSpeedKmh)} km/h", icon = { Icon(imageVector = Speed, contentDescription = null, modifier = Modifier.size(20.dp)) })
+                StatColumn(label = "Economy", value = "${String.format("%.1f", ride.fuelEconomyKmL)} km/L", icon = { Icon(imageVector = Eco, contentDescription = null, modifier = Modifier.size(20.dp)) })
             }
 
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(12.dp))
@@ -201,14 +200,14 @@ fun RideHistoryItem(
                 ) {
                     IconButton(onClick = onExportGpx) {
                         Icon(
-                            imageVector = androidx.compose.material.icons.filled.Download,
+                            imageVector = Download,
                             contentDescription = "Export GPX",
                             tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
                         )
                     }
                     IconButton(onClick = onDelete) {
                         Icon(
-                            imageVector = androidx.compose.material.icons.filled.Delete,
+                            imageVector = Delete,
                             contentDescription = "Delete",
                             tint = androidx.compose.material3.MaterialTheme.colorScheme.error,
                         )
@@ -263,47 +262,6 @@ fun EcoScoreBadge(score: Int) {
             )
         }
     }
-}
-
-// Icons
-@Composable
-fun DistanceIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.DirectionsBike,
-        contentDescription = null,
-        modifier = Modifier.size(20.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-    )
-}
-
-@Composable
-fun DurationIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.Timer,
-        contentDescription = null,
-        modifier = Modifier.size(20.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-    )
-}
-
-@Composable
-fun SpeedIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.Speed,
-        contentDescription = null,
-        modifier = Modifier.size(20.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-    )
-}
-
-@Composable
-fun EconomyIcon() {
-    Icon(
-        imageVector = androidx.compose.material.icons.filled.Eco,
-        contentDescription = null,
-        modifier = Modifier.size(20.dp),
-        tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-    )
 }
 
 // UI State
