@@ -42,8 +42,6 @@ kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutine
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.7.1" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 compose-animation = { module = "androidx.compose.animation:animation" }
-compose-animation-core = { module = "androidx.compose.animation:animation-core" }
-compose-animation-graphics = { module = "androidx.compose.animation:animation-graphics" }
 compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-foundation-layout = { module = "androidx.compose.foundation:foundation-layout" }
 compose-ui = { module = "androidx.compose.ui:ui" }
