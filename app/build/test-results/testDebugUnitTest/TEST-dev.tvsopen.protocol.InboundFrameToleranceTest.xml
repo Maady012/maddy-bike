@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.tvsopen.protocol.InboundFrameToleranceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:59:14" hostname="localhost" time="0.003">
+  <properties/>
+  <testcase name="address frame falls through to framing only" classname="dev.tvsopen.protocol.InboundFrameToleranceTest" time="0.001"/>
+  <testcase name="bad terminator and wrong length are rejected, not degraded" classname="dev.tvsopen.protocol.InboundFrameToleranceTest" time="0.0"/>
+  <testcase name="all zero connect frame is rejected without inventing fields" classname="dev.tvsopen.protocol.InboundFrameToleranceTest" time="0.0"/>
+  <testcase name="five-B lead does not decode as ntorq telemetry" classname="dev.tvsopen.protocol.InboundFrameToleranceTest" time="0.0"/>
+  <testcase name="unknown data id does not crash" classname="dev.tvsopen.protocol.InboundFrameToleranceTest" time="0.002"/>
+  <testcase name="short frame is rejected" classname="dev.tvsopen.protocol.InboundFrameToleranceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.tvsopen.protocol.SanitizeTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:59:15" hostname="localhost" time="0.003">
+  <properties/>
+  <testcase name="nav arrow prefixes survive the sanitiser" classname="dev.tvsopen.protocol.SanitizeTest" time="0.0"/>
+  <testcase name="letters and digits survive" classname="dev.tvsopen.protocol.SanitizeTest" time="0.001"/>
+  <testcase name="output is capped at the cluster's seventeen columns" classname="dev.tvsopen.protocol.SanitizeTest" time="0.0"/>
+  <testcase name="punctuation is kept or folded, never replaced with a letter" classname="dev.tvsopen.protocol.SanitizeTest" time="0.0"/>
+  <testcase name="a hyphen keeps two tokens" classname="dev.tvsopen.protocol.SanitizeTest" time="0.0"/>
+  <testcase name="separators do not pile up" classname="dev.tvsopen.protocol.SanitizeTest" time="0.001"/>
+  <testcase name="non-latin text yields no garbage bytes" classname="dev.tvsopen.protocol.SanitizeTest" time="0.0"/>
+  <testcase name="a phone number keeps its plus" classname="dev.tvsopen.protocol.SanitizeTest" time="0.0"/>
+  <testcase name="a string that is entirely separators collapses to empty" classname="dev.tvsopen.protocol.SanitizeTest" time="0.0"/>
+  <testcase name="caller info falls back to the number when there is no name" classname="dev.tvsopen.protocol.SanitizeTest" time="0.001"/>
+  <testcase name="text rows and caller info are built and terminated" classname="dev.tvsopen.protocol.SanitizeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

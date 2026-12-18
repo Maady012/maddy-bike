@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.tvsopen.protocol.PictogramIdTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:59:14" hostname="localhost" time="0.003">
+  <properties/>
+  <testcase name="constants cover the whole catalogue and nothing else" classname="dev.tvsopen.protocol.PictogramIdTest" time="0.002"/>
+  <testcase name="every constant is the number it replaced" classname="dev.tvsopen.protocol.PictogramIdTest" time="0.0"/>
+  <testcase name="every constant names its catalogue entry" classname="dev.tvsopen.protocol.PictogramIdTest" time="0.0"/>
+  <testcase name="the unknown-maneuver fallback is continue straight" classname="dev.tvsopen.protocol.PictogramIdTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

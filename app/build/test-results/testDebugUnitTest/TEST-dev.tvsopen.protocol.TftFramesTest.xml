@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.tvsopen.protocol.TftFramesTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:59:15" hostname="localhost" time="0.012">
+  <properties/>
+  <testcase name="social counts saturate at the field widths" classname="dev.tvsopen.protocol.TftFramesTest" time="0.003"/>
+  <testcase name="stopped music sends FE with zero times" classname="dev.tvsopen.protocol.TftFramesTest" time="0.0"/>
+  <testcase name="multibyte text is never split mid-character" classname="dev.tvsopen.protocol.TftFramesTest" time="0.0"/>
+  <testcase name="text longer than 17 bytes is cut to 15, as the official app does" classname="dev.tvsopen.protocol.TftFramesTest" time="0.001"/>
+  <testcase name="music state matches the captured 0_13 of 3_39 frame" classname="dev.tvsopen.protocol.TftFramesTest" time="0.002"/>
+  <testcase name="title and artist carry the official checksum" classname="dev.tvsopen.protocol.TftFramesTest" time="0.001"/>
+  <testcase name="only the TFT driver builds these frames" classname="dev.tvsopen.protocol.TftFramesTest" time="0.002"/>
+  <testcase name="music state matches the captured 1_30 frame" classname="dev.tvsopen.protocol.TftFramesTest" time="0.001"/>
+  <testcase name="social counts match the captured WhatsApp and Instagram frames" classname="dev.tvsopen.protocol.TftFramesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

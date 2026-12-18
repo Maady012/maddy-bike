@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.tvsopen.protocol.NavTextRowTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:59:14" hostname="localhost" time="0.003">
+  <properties/>
+  <testcase name="both lines are 20 bytes and FF terminated" classname="dev.tvsopen.protocol.NavTextRowTest" time="0.0"/>
+  <testcase name="a long street is truncated to the row, not overflowing" classname="dev.tvsopen.protocol.NavTextRowTest" time="0.001"/>
+  <testcase name="both lines carry the same 17 sanitised characters" classname="dev.tvsopen.protocol.NavTextRowTest" time="0.0"/>
+  <testcase name="distinct street and metrics lines differ on the wire" classname="dev.tvsopen.protocol.NavTextRowTest" time="0.0"/>
+  <testcase name="the row count is clamped to at least one" classname="dev.tvsopen.protocol.NavTextRowTest" time="0.0"/>
+  <testcase name="primary and secondary lines are different data ids" classname="dev.tvsopen.protocol.NavTextRowTest" time="0.001"/>
+  <testcase name="the control frame advertises two rows when asked" classname="dev.tvsopen.protocol.NavTextRowTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

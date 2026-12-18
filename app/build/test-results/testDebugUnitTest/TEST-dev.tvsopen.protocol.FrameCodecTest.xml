@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.tvsopen.protocol.FrameCodecTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:59:14" hostname="localhost" time="0.02">
+  <properties/>
+  <testcase name="the TFT reads idle rpm from bytes 16 and 17, which the dash confirmed" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.007"/>
+  <testcase name="frames that are not 20 bytes pass through untouched" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.001"/>
+  <testcase name="the TFT 0x11 frame no longer claims service due or firmware 0x0" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.0"/>
+  <testcase name="the TFT flags navigation active with 0xFF, other models keep 01" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.0"/>
+  <testcase name="the TFT reads no trip F, since byte 16 is rpm on this cluster" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.0"/>
+  <testcase name="outbound scrambling leaves start byte, data id and terminator alone" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.0"/>
+  <testcase name="only the Ntorq 150 TFT scrambles" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.001"/>
+  <testcase name="unscrambled TFT frames carry a valid checksum and scrambled ones do not" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.001"/>
+  <testcase name="captured TFT frames unscramble to what the official app logged" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.0"/>
+  <testcase name="the TFT uses the Ntorq frame tables and reads six fuel bars from the capture" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.0"/>
+  <testcase name="the TFT ends navigation with the official app's two frames" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.007"/>
+  <testcase name="the TFT 0x16 frame gives engine temperature and battery volts" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.0"/>
+  <testcase name="codec does not mutate the caller's array" classname="dev.tvsopen.protocol.FrameCodecTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.tvsopen.protocol.ManeuverResolverTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:59:14" hostname="localhost" time="0.004">
+  <properties/>
+  <testcase name="exit-first phrasing keeps its ordinal" classname="dev.tvsopen.protocol.ManeuverResolverTest" time="0.001"/>
+  <testcase name="compass and merge instructions resolve to useful symbols" classname="dev.tvsopen.protocol.ManeuverResolverTest" time="0.0"/>
+  <testcase name="unknown pictogram id labels as straight, not left" classname="dev.tvsopen.protocol.ManeuverResolverTest" time="0.001"/>
+  <testcase name="destination and exit beat generic left and right" classname="dev.tvsopen.protocol.ManeuverResolverTest" time="0.0"/>
+  <testcase name="specific roundabout exits beat generic roundabout" classname="dev.tvsopen.protocol.ManeuverResolverTest" time="0.0"/>
+  <testcase name="roundabout exits four through seven resolve to their ids" classname="dev.tvsopen.protocol.ManeuverResolverTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.tvsopen.protocol.FuelLevelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:59:14" hostname="localhost" time="0.01">
+  <properties/>
+  <testcase name="a raw six is the only full reading a six bar gauge can show" classname="dev.tvsopen.protocol.FuelLevelTest" time="0.001"/>
+  <testcase name="every value above the gauge is rejected" classname="dev.tvsopen.protocol.FuelLevelTest" time="0.006"/>
+  <testcase name="a raw seven is dropped, not clamped to full" classname="dev.tvsopen.protocol.FuelLevelTest" time="0.001"/>
+  <testcase name="the gauge has six bars" classname="dev.tvsopen.protocol.FuelLevelTest" time="0.0"/>
+  <testcase name="the high nibble does not affect the low nibble reading" classname="dev.tvsopen.protocol.FuelLevelTest" time="0.0"/>
+  <testcase name="values inside the gauge still render" classname="dev.tvsopen.protocol.FuelLevelTest" time="0.001"/>
+  <testcase name="the previous implementation clamped and showed a full tank" classname="dev.tvsopen.protocol.FuelLevelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

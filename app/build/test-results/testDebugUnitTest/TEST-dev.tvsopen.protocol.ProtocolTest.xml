@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.tvsopen.protocol.ProtocolTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:59:14" hostname="localhost" time="0.016">
+  <properties/>
+  <testcase name="mobile data has no checksum and the documented layout" classname="dev.tvsopen.protocol.ProtocolTest" time="0.001"/>
+  <testcase name="odometer is divided exactly once at the presentation layer" classname="dev.tvsopen.protocol.ProtocolTest" time="0.003"/>
+  <testcase name="sanitiser output is ASCII only" classname="dev.tvsopen.protocol.ProtocolTest" time="0.001"/>
+  <testcase name="a field past the end of the buffer reads as null rather than throwing" classname="dev.tvsopen.protocol.ProtocolTest" time="0.0"/>
+  <testcase name="the two handshake keys differ in exactly one byte" classname="dev.tvsopen.protocol.ProtocolTest" time="0.0"/>
+  <testcase name="multi-byte fields are big-endian" classname="dev.tvsopen.protocol.ProtocolTest" time="0.001"/>
+  <testcase name="the keepalive the driver sends carries the clock" classname="dev.tvsopen.protocol.ProtocolTest" time="0.001"/>
+  <testcase name="sanitiser truncates to the 17-character row" classname="dev.tvsopen.protocol.ProtocolTest" time="0.0"/>
+  <testcase name="decode rejects a frame with the wrong start byte or data id" classname="dev.tvsopen.protocol.ProtocolTest" time="0.002"/>
+  <testcase name="rows field reaches the wire clamped to the 1-2 domain" classname="dev.tvsopen.protocol.ProtocolTest" time="0.001"/>
+  <testcase name="text payload never overruns the terminator" classname="dev.tvsopen.protocol.ProtocolTest" time="0.0"/>
+  <testcase name="decode leaves values raw" classname="dev.tvsopen.protocol.ProtocolTest" time="0.002"/>
+  <testcase name="negative distance saturates to zero, not to 0xFFFF" classname="dev.tvsopen.protocol.ProtocolTest" time="0.0"/>
+  <testcase name="emoji collapses to X, matching the official wire result" classname="dev.tvsopen.protocol.ProtocolTest" time="0.0"/>
+  <testcase name="sanitiser keeps alphanumerics, keeps +-, and folds the rest" classname="dev.tvsopen.protocol.ProtocolTest" time="0.001"/>
+  <testcase name="signed fields read as negative" classname="dev.tvsopen.protocol.ProtocolTest" time="0.0"/>
+  <testcase name="challenge response is a 20-byte 9A F1 frame" classname="dev.tvsopen.protocol.ProtocolTest" time="0.0"/>
+  <testcase name="a non-challenge frame produces no response" classname="dev.tvsopen.protocol.ProtocolTest" time="0.002"/>
+  <testcase name="navigation control writes the documented bytes" classname="dev.tvsopen.protocol.ProtocolTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

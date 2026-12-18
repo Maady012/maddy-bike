@@ -26,11 +26,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.LocalGasStation
 import androidx.compose.material.icons.filled.BatteryFull
 import androidx.compose.material.icons.filled.ThermostatAuto
 import androidx.compose.material.icons.filled.DirectionsCar
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -58,17 +59,18 @@ import androidx.compose.ui.unit.sp
 import dev.tvsopen.ui.components.HeroTile
 import dev.tvsopen.ui.theme.MaddySurface
 import dev.tvsopen.ui.theme.MaddyBike
+import dev.tvsopen.ui.viewmodel.HomeViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun HomeScreen(
-    onStartRide: () -> Unit,
-    onEndRide: () -> Unit,
-    onPauseRide: () -> Unit,
-    isRideActive: Boolean,
-    isConnected: Boolean,
-    telemetry: TelemetryUiState,
+    onNavigateToScan: () -> Unit,
+    viewModel: HomeViewModel = viewModel(),
 ) {
     var expandedSheet by remember { mutableStateOf(false) }
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     MaddyBike {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -77,25 +79,37 @@ fun HomeScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 // Header
-                HeaderRow(isConnected = isConnected)
+                HeaderRow(
+                    isConnected = uiState.isConnected,
+                    modelName = uiState.modelName,
+                    onScanClick = onNavigateToScan,
+                )
 
                 // Hero Tiles Grid
-                HeroTilesGrid(telemetry = telemetry)
+                HeroTilesGrid(
+                    speed = uiState.speed,
+                    rpm = uiState.rpm,
+                    fuelBars = uiState.fuelBars,
+                    fuelBarMax = uiState.fuelBarMax,
+                    batteryVoltage = uiState.batteryVoltage,
+                    engineTemp = uiState.engineTemp,
+                    dte = uiState.dte,
+                )
 
                 // Eco Score Gauge
-                EcoScoreCard(score = telemetry.ecoScore)
+                EcoScoreCard(score = uiState.ecoScore)
 
                 // Ride Control Bottom Sheet
                 RideControlSheet(
                     isExpanded = expandedSheet,
                     onExpand = { expandedSheet = true },
                     onCollapse = { expandedSheet = false },
-                    isRideActive = isRideActive,
-                    onStartRide = onStartRide,
-                    onEndRide = onEndRide,
-                    onPauseRide = onPauseRide,
-                    rideDuration = telemetry.rideDuration,
-                    rideDistance = telemetry.rideDistance,
+                    isRideActive = uiState.isRideActive,
+                    onStartRide = { viewModel.onStartRide() },
+                    onEndRide = { viewModel.onEndRide() },
+                    onPauseRide = { viewModel.onPauseRide() },
+                    rideDuration = uiState.rideDuration,
+                    rideDistance = uiState.rideDistance,
                 )
             }
         }
@@ -103,7 +117,11 @@ fun HomeScreen(
 }
 
 @Composable
-fun HeaderRow(isConnected: Boolean) {
+fun HeaderRow(
+    isConnected: Boolean,
+    modelName: String,
+    onScanClick: () -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(16.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -117,18 +135,26 @@ fun HeaderRow(isConnected: Boolean) {
                 color = androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = "Jupiter 125",
+                text = modelName,
                 fontSize = 14.sp,
                 color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
 
-        // Connection indicator
-        Box(
-            modifier = Modifier.size(40.dp),
-            contentAlignment = Alignment.Center,
+        // Connection indicator + Scan button
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             ConnectionIndicator(isConnected = isConnected)
+            IconButton(onClick = onScanClick) {
+                Icon(
+                    imageVector = Icons.Filled.Settings,
+                    contentDescription = "Scan for scooter",
+                    modifier = Modifier.size(24.dp),
+                    tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
 }
@@ -154,12 +180,20 @@ fun ConnectionIndicator(isConnected: Boolean) {
 }
 
 @Composable
-fun HeroTilesGrid(telemetry: TelemetryUiState) {
+fun HeroTilesGrid(
+    speed: Float,
+    rpm: Float,
+    fuelBars: Int,
+    fuelBarMax: Int,
+    batteryVoltage: Float,
+    engineTemp: Float,
+    dte: Float,
+) {
     androidx.compose.foundation.layout.Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Row 1: Speed, RPM, LocalGasStation
+        // Row 1: Speed, RPM, Fuel
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -167,7 +201,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
             HeroTile(
                 modifier = Modifier.weight(1f),
                 label = "SPEED",
-                value = telemetry.speed,
+                value = speed,
                 unit = "km/h",
                 icon = { Icon(imageVector = Icons.Filled.Speed, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
@@ -176,16 +210,16 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
             HeroTile(
                 modifier = Modifier.weight(1f),
                 label = "RPM",
-                value = telemetry.rpm,
+                value = rpm,
                 unit = "",
-                icon = { Icon(imageVector = Icons.Filled.Settings, contentDescription = null, modifier = Modifier.size(24.dp)) },
+                icon = { Icon(imageVector = Icons.Filled.Speed, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color(0xFFF97316), // Orange
                 isLive = true,
             )
             HeroTile(
                 modifier = Modifier.weight(1f),
                 label = "FUEL",
-                value = telemetry.fuelBars * 100f / 6f,
+                value = (fuelBars * 100f / fuelBarMax).coerceIn(0f, 100f),
                 unit = "%",
                 icon = { Icon(imageVector = Icons.Filled.LocalGasStation, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color(0xFFEAB308), // Amber
@@ -201,7 +235,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
             HeroTile(
                 modifier = Modifier.weight(1f),
                 label = "BATTERY",
-                value = telemetry.batteryVoltage,
+                value = batteryVoltage,
                 unit = "V",
                 icon = { Icon(imageVector = Icons.Filled.BatteryFull, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Green,
@@ -210,7 +244,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
             HeroTile(
                 modifier = Modifier.weight(1f),
                 label = "TEMP",
-                value = telemetry.engineTemp,
+                value = engineTemp,
                 unit = "°C",
                 icon = { Icon(imageVector = Icons.Filled.ThermostatAuto, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Red,
@@ -219,7 +253,7 @@ fun HeroTilesGrid(telemetry: TelemetryUiState) {
             HeroTile(
                 modifier = Modifier.weight(1f),
                 label = "DTE",
-                value = telemetry.dte,
+                value = dte,
                 unit = "km",
                 icon = { Icon(imageVector = Icons.Filled.DirectionsCar, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 color = Color.Blue,
@@ -426,19 +460,6 @@ fun RideControlSheet(
         }
     }
 }
-
-// UI State
-data class TelemetryUiState(
-    val speed: Float = 0f,
-    val rpm: Float = 0f,
-    val fuelBars: Int = 0,
-    val batteryVoltage: Float = 0f,
-    val engineTemp: Float = 0f,
-    val dte: Float = 0f,
-    val ecoScore: Int = 0,
-    val rideDuration: Long = 0,
-    val rideDistance: Float = 0f,
-)
 
 fun getEcoColor(score: Int): Color = when {
     score >= 80 -> Color.Green

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="maddy_amber">#FFB300</color>
+    <color name="maddy_amber_container">#FFB300</color>
+    <color name="maddy_amber_container_dark">#5C4000</color>
+    <color name="maddy_amber_dark">#FFB300</color>
+    <color name="maddy_on_surface">#1D1D1D</color>
+    <color name="maddy_on_surface_dark">#E6E6E6</color>
+    <color name="maddy_outline">#757575</color>
+    <color name="maddy_outline_dark">#909090</color>
+    <color name="maddy_red">#D32F2F</color>
+    <color name="maddy_red_container">#D32F2F</color>
+    <color name="maddy_red_container_dark">#5C1A1A</color>
+    <color name="maddy_red_dark">#EF5350</color>
+    <color name="maddy_surface">#FFFFFF</color>
+    <color name="maddy_surface_dark">#121212</color>
+    <color name="maddy_teal">#00BFA6</color>
+    <color name="maddy_teal_container">#00BFA6</color>
+    <color name="maddy_teal_container_dark">#006D60</color>
+    <color name="maddy_teal_dark">#00BFA6</color>
+    <color name="maddy_teal_secondary">#009688</color>
+    <color name="maddy_teal_secondary_container">#009688</color>
+    <color name="maddy_teal_secondary_container_dark">#004D40</color>
+    <color name="maddy_teal_secondary_dark">#009688</color>
+    <string name="app_name">Maddy Bike</string>
+    <string name="default_web_client_id" translatable="false">YOUR_WEB_CLIENT_ID.apps.googleusercontent.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">561833141079</string>
+    <string name="google_api_key" translatable="false">AIzaSyDDTAtikG4PLSkuPwFVi89Zk0EDvEcCjzA</string>
+    <string name="google_app_id" translatable="false">1:561833141079:android:db9d7c6cd50058958e9412</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDDTAtikG4PLSkuPwFVi89Zk0EDvEcCjzA</string>
+    <string name="google_storage_bucket" translatable="false">maddy-bike.firebasestorage.app</string>
+    <string name="project_id" translatable="false">maddy-bike</string>
+    <style name="Theme.MaddyBike" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/maddy_teal</item>
+        <item name="colorPrimaryContainer">@color/maddy_teal_container</item>
+        <item name="colorSecondary">@color/maddy_teal_secondary</item>
+        <item name="colorSecondaryContainer">@color/maddy_teal_secondary_container</item>
+        <item name="colorTertiary">@color/maddy_amber</item>
+        <item name="colorTertiaryContainer">@color/maddy_amber_container</item>
+        <item name="colorError">@color/maddy_red</item>
+        <item name="colorErrorContainer">@color/maddy_red_container</item>
+        <item name="colorSurface">@color/maddy_surface</item>
+        <item name="colorOnSurface">@color/maddy_on_surface</item>
+        <item name="colorOutline">@color/maddy_outline</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+    <style name="Theme.MaddyBike.NoActionBar" parent="Theme.MaddyBike"/>
+</resources>
